@@ -2615,7 +2615,7 @@ private function calculateMonthlyEfficiency($tasks)
 
                 $message->cc(array(
                     'widura@music.yamaha.com',
-                    'maruli.sapta.adi@music.yamaha.com'
+                    // 'maruli.sapta.adi@music.yamaha.com'
                 ));
 
                 $message->bcc(array(
