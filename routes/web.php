@@ -766,6 +766,10 @@ Route::post('post/molding/pengiriman', 'App\Http\Controllers\MoldingController@p
 Route::post('post/molding/pengiriman/kirim', 'App\Http\Controllers\MoldingController@postPengirimanKirim');
 Route::get('approval/molding/pengiriman/{status}/{id}', 'App\Http\Controllers\MoldingController@approvalPengiriman');
 
+Route::get('fetch/diagnose_molding/molding_receive_list', 'App\Http\Controllers\MoldingController@fetchMoldingReceiveList');
+Route::get('fetch/diagnose_molding/molding_receive_fotos', 'App\Http\Controllers\MoldingController@fetchMoldingReceiveFotos');
+Route::post('post/diagnose_molding/terima_molding', 'App\Http\Controllers\MoldingController@postTerimaMolding');
+
 Route::get('index/visitor', 'App\Http\Controllers\GeneralController@indexVisitor');
 Route::get('index/visitor/input/{lang?}', 'App\Http\Controllers\GeneralController@indexVisitorInput');
 Route::get('index/visitor/check/{lang?}', 'App\Http\Controllers\GeneralController@indexVisitorCheck');

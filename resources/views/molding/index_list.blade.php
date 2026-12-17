@@ -191,6 +191,11 @@
     .btn-act.a-buat  { background: #dcfce7; color: #15803d; width: auto; padding: 0 10px; font-size: 11.5px; font-weight: 700; gap: 4px; }
     .btn-act.a-lihat { background: #dbeafe; color: #1e40af; width: auto; padding: 0 10px; font-size: 11.5px; font-weight: 700; gap: 4px; }
     .btn-act.a-kirim { background: #ede9fe; color: #7c3aed; width: auto; padding: 0 10px; font-size: 11.5px; font-weight: 700; gap: 4px; }
+    .terima-thumb { height: 80px; width: auto; border-radius: 6px; border: 1px solid #e2e8f0; cursor: zoom-in; }
+    .terima-thumb-lg { height: auto; max-height: 220px; max-width: 100%; display: block; }
+    .foto-zoom-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.8); z-index: 2000; align-items: center; justify-content: center; cursor: zoom-out; }
+    .foto-zoom-overlay.show { display: flex; }
+    .foto-zoom-overlay img { max-width: 92vw; max-height: 92vh; border-radius: 8px; background: #fff; }
 
     /* ══════════════════════════════════════
        MODALS — common
@@ -429,6 +434,9 @@
             <div class="table-card-title">
                 <span class="dot"></span> Daftar Molding
             </div>
+            <button class="btn-mf-save" style="padding:8px 16px;font-size:12.5px;" onclick="openModalTerimaMolding()">
+                <i class="fas fa-inbox"></i> Terima Molding
+            </button>
         </div>
         <div style="overflow-x:auto;">
             <table id="tableMaster" style="width:100%">
@@ -786,6 +794,73 @@
     </div>
 </div>
 
+{{-- ══════════════════════════════════════
+     MODAL: TERIMA MOLDING
+══════════════════════════════════════ --}}
+<div class="modal fade" id="modalTerimaMolding" tabindex="-1">
+    <div class="modal-dialog" style="max-width:1000px">
+        <div class="modal-content">
+            <div class="mh">
+                <h4><i class="fas fa-inbox" style="margin-right:8px;opacity:.8;"></i> Terima Molding</h4>
+                <button type="button" class="mh-close" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <div class="mb" id="terima_view_list">
+                <div style="max-height:420px;overflow-y:auto;">
+                    <table class="table table-sm table-bordered" id="tblTerimaMolding" style="width:100%;font-size:12.5px;">
+                        <thead>
+                            <tr>
+                                <th style="width:40px;">No</th>
+                                <th>Fixed Asset</th>
+                                <th>Nama Molding</th>
+                                <th>Tgl Kirim</th>
+                                <th>Tgl Terima</th>
+                                <th>Status</th>
+                                <th>Property Receipt</th>
+                                <th>Bukti Pengiriman</th>
+                                <th style="width:90px;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="mb" id="terima_view_detail" style="display:none;">
+                <input type="hidden" id="terima_id">
+                <div class="ff">
+                    <label>Fixed Asset</label>
+                    <input type="text" id="terima_fa" readonly>
+                </div>
+                <div class="ff" style="margin-top:16px;">
+                    <label>Nama Molding</label>
+                    <input type="text" id="terima_name" readonly>
+                </div>
+                <div class="ff" style="margin-top:16px;">
+                    <label>Tanggal Penerimaan <span class="req">*</span></label>
+                    <input type="date" id="tgl_terima_molding">
+                </div>
+                <div class="ff" style="margin-top:16px;">
+                    <label>Property Receipt <span class="req">*</span></label>
+                    <input type="file" id="property_receipt_molding" accept="application/pdf">
+                    <div id="terima_receipt_current" style="font-size:12px;margin-top:6px;"></div>
+                </div>
+                <div class="ff" style="margin-top:16px;margin-bottom:0;">
+                    <label>Bukti Pengiriman</label>
+                    <div id="terima_attachment_current" style="font-size:12px;margin-top:6px;"></div>
+                </div>
+            </div>
+            <div class="mf">
+                <button type="button" class="btn-mf-cancel" id="btn_terima_close" data-dismiss="modal" data-bs-dismiss="modal"><i class="fas fa-times"></i> Tutup</button>
+                <button type="button" class="btn-mf-cancel" id="btn_terima_back" onclick="showTerimaList()" style="display:none;"><i class="fas fa-arrow-left"></i> Kembali</button>
+                <button class="btn-mf-save" id="btn_terima_save" onclick="saveTerimaMolding()" style="display:none;"><i class="fas fa-save"></i> Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="foto-zoom-overlay" id="fotoZoomOverlay" onclick="$(this).removeClass('show')">
+    <img id="fotoZoomImg" src="" alt="Bukti Pengiriman">
+</div>
+
 @endsection
 
 @section('scripts')
@@ -802,6 +877,11 @@
     var audio_error   = new Audio('{{ url('sounds/error.mp3') }}');
     var audio_success = new Audio('{{ url('sounds/success.mp3') }}');
     var tbl;
+    var terimaRows = [];
+    var terimaFotoMap = {};
+    var terimaFotoLoading = false;
+    var terimaListLoading = false;
+    var terimaLoadSeq = 0;
 
     /* ══════════════════════════════════════
        INIT jSpreadsheet
@@ -1194,6 +1274,209 @@
             error: function (response) {
                 $('#loading').removeClass('show');
                 audio_error.play(); toastr.error(response.message);
+            }
+        });
+    }
+
+    /* ══════════════════════════════════════
+       MODAL TERIMA MOLDING
+    ══════════════════════════════════════ */
+    function openModalTerimaMolding() {
+        showTerimaList();
+        loadTerimaList();
+        $('#modalTerimaMolding').modal('show');
+    }
+
+    function terimaGet(url, done) {
+        return $.ajax({
+            url: url,
+            xhr: function () { var xhr = new XMLHttpRequest(); xhr.globalLoading = false; return xhr; },
+            success: done
+        });
+    }
+
+    function loadTerimaList() {
+        var seq = ++terimaLoadSeq;
+        terimaListLoading = true;
+        terimaRows = [];
+        terimaFotoMap = {};
+        terimaFotoLoading = true;
+        renderTerimaTable();
+        terimaGet('{{ url('fetch/diagnose_molding/molding_receive_list') }}', function (result) {
+            if (seq !== terimaLoadSeq) { return; }
+            terimaListLoading = false;
+            terimaRows = result.data || [];
+            renderTerimaTable();
+            loadTerimaFotos(seq);
+        }).fail(function () {
+            if (seq !== terimaLoadSeq) { return; }
+            terimaListLoading = false;
+            terimaFotoLoading = false;
+            renderTerimaTable();
+            audio_error.play();
+            toastr.error('Gagal memuat data molding');
+        });
+    }
+
+    function loadTerimaFotos(seq) {
+        terimaGet('{{ url('fetch/diagnose_molding/molding_receive_fotos') }}', function (result) {
+            if (seq !== terimaLoadSeq) { return; }
+            terimaFotoLoading = false;
+            $.each(result.fotos || {}, function (name, url) {
+                terimaFotoMap[name] = url;
+            });
+            renderTerimaTable();
+        }).fail(function () {
+            if (seq !== terimaLoadSeq) { return; }
+            terimaFotoLoading = false;
+            renderTerimaTable();
+            toastr.warning('Foto bukti pengiriman gagal dimuat');
+        });
+    }
+
+    function terimaReceiptHtml(file, thumbClass) {
+        var url = '{{ url('workshop/molding/property_receipt') }}/' + file;
+        if (/\.(jpe?g|png)$/i.test(file)) {
+            return '<img class="terima-thumb' + (thumbClass || '') + '" src="' + url + '" onclick="zoomFoto(this.src)" title="Klik untuk memperbesar">';
+        }
+        return '<a href="' + url + '" target="_blank"><i class="fas fa-file-pdf"></i> Lihat PDF</a>';
+    }
+
+    function renderTerimaTable() {
+        var dt = $.fn.DataTable.isDataTable('#tblTerimaMolding') ? $('#tblTerimaMolding').DataTable() : null;
+        var prevSearch = dt ? dt.search() : '';
+        var prevStart = dt ? dt.page.info().start : 0;
+        if (dt) { dt.destroy(); }
+
+        if (terimaListLoading) {
+            $('#tblTerimaMolding tbody').html('<tr><td colspan="9" class="text-center" style="color:#718096;padding:20px;"><i class="fas fa-spinner fa-spin"></i> Memuat data...</td></tr>');
+            return;
+        }
+
+        var body = '';
+        $.each(terimaRows, function (key, value) {
+            var status = value.receive_date
+                ? '<span style="color:#1e8449;font-weight:700;">Sudah Diterima</span>'
+                : '<span style="color:#c0392b;font-weight:700;">Belum Diterima</span>';
+            var foto = value.attachment ? terimaFotoMap[value.attachment] : null;
+            var bukti = '-';
+            if (value.attachment && foto) {
+                bukti = '<img class="terima-thumb" src="' + foto + '" onclick="zoomFoto(this.src)" title="Klik untuk memperbesar">';
+            } else if (value.attachment && terimaFotoLoading) {
+                bukti = '<span style="color:#718096;font-size:12px;"><i class="fas fa-spinner fa-spin"></i> Memuat foto...</span>';
+            } else if (value.attachment) {
+                bukti = '<a href="{{ url('workshop/molding/attachment') }}/' + value.attachment + '" target="_blank"><i class="fas fa-paperclip"></i> Lihat</a>';
+            }
+            body += '<tr>'
+                + '<td>' + (key + 1) + '</td>'
+                + '<td>' + value.fixed_asset_number + '</td>'
+                + '<td>' + (value.molding_name || '-') + '</td>'
+                + '<td>' + (value.send_date || '-') + '</td>'
+                + '<td>' + (value.receive_date || '-') + '</td>'
+                + '<td>' + status + '</td>'
+                + '<td>' + (value.property_receipt ? terimaReceiptHtml(value.property_receipt) : '-') + '</td>'
+                + '<td>' + bukti + '</td>'
+                + '<td>' + (value.receive_date ? '' : "<a class='btn-act a-lihat' href='javascript:void(0)' onclick='openTerimaDetail(" + value.id + ")'><i class='fas fa-inbox'></i> Terima</a>") + '</td>'
+                + '</tr>';
+        });
+        $('#tblTerimaMolding tbody').html(body);
+        $('#tblTerimaMolding').DataTable({
+            paging: true, searching: true,
+            ordering: false, info: true,
+            autoWidth: false, lengthChange: false,
+            pageLength: 10,
+            search: { search: prevSearch },
+            displayStart: prevStart,
+            columnDefs: [
+                { targets: 0, width: '40px', className: 'text-center' },
+                { targets: 5, className: 'text-center' },
+                { targets: 6, className: 'text-center' },
+                { targets: 7, width: '120px', className: 'text-center' },
+                { targets: 8, width: '90px', className: 'text-center' }
+            ],
+            language: {
+                lengthMenu: 'Tampilkan _MENU_ data', zeroRecords: 'Belum ada data molding',
+                info: '_START_–_END_ dari _TOTAL_ data', infoEmpty: '0 data',
+                infoFiltered: '(dari _MAX_)', search: 'Cari:',
+                paginate: { first:'«', last:'»', next:'›', previous:'‹' }
+            }
+        });
+    }
+
+    function zoomFoto(src) {
+        $('#fotoZoomImg').attr('src', src);
+        $('#fotoZoomOverlay').addClass('show');
+    }
+
+    function showTerimaList() {
+        $('#terima_view_detail').hide();
+        $('#terima_view_list').show();
+        $('#btn_terima_back, #btn_terima_save').hide();
+        $('#btn_terima_close').show();
+    }
+
+    function openTerimaDetail(id) {
+        var row = terimaRows.find(function (r) { return r.id == id; });
+        if (!row) { return; }
+        $('#terima_id').val(row.id);
+        $('#terima_fa').val(row.fixed_asset_number);
+        $('#terima_name').val(row.molding_name);
+        $('#tgl_terima_molding').val((row.receive_date || '').substring(0, 10));
+        $('#property_receipt_molding').val('');
+        if (row.property_receipt) {
+            $('#terima_receipt_current').html('Saat ini: ' + terimaReceiptHtml(row.property_receipt, ' terima-thumb-lg'));
+        } else {
+            $('#terima_receipt_current').text('Belum ada property receipt');
+        }
+        var foto = row.attachment ? terimaFotoMap[row.attachment] : null;
+        if (foto) {
+            $('#terima_attachment_current').html('<img class="terima-thumb terima-thumb-lg" src="' + foto + '" onclick="zoomFoto(this.src)" title="Klik untuk memperbesar"><div style="margin-top:4px;color:#718096;">' + row.attachment + '</div>');
+        } else if (row.attachment && terimaFotoLoading) {
+            $('#terima_attachment_current').text('Memuat bukti pengiriman...');
+        } else if (row.attachment) {
+            $('#terima_attachment_current').html('<a href="{{ url('workshop/molding/attachment') }}/' + row.attachment + '" target="_blank"><i class="fas fa-paperclip"></i> ' + row.attachment + '</a>');
+        } else {
+            $('#terima_attachment_current').text('Belum ada bukti pengiriman');
+        }
+        $('#terima_view_list').hide();
+        $('#terima_view_detail').show();
+        $('#btn_terima_back, #btn_terima_save').show();
+        $('#btn_terima_close').hide();
+    }
+
+    function saveTerimaMolding() {
+        var id = $('#terima_id').val();
+        var tgl = $('#tgl_terima_molding').val();
+        var file = $('#property_receipt_molding')[0].files[0];
+        var row = terimaRows.find(function (r) { return r.id == id; });
+
+        if (!tgl) { audio_error.play(); toastr.error('Tanggal Penerimaan harus diisi'); return; }
+        if (!file && !(row && row.property_receipt)) { audio_error.play(); toastr.error('Property Receipt harus diisi'); return; }
+        if (file && file.type !== 'application/pdf') { audio_error.play(); toastr.error('Property Receipt harus berupa PDF'); return; }
+
+        var formData = new FormData();
+        formData.append('id', id);
+        formData.append('receive_date', tgl);
+        if (file) { formData.append('property_receipt', file); }
+
+        $('#loading').addClass('show');
+        $.ajax({
+            url: '{{ url('post/diagnose_molding/terima_molding') }}', type: 'POST',
+            contentType: false, processData: false, data: formData,
+            success: function (response) {
+                $('#loading').removeClass('show');
+                if (!response.status) {
+                    audio_error.play(); toastr.error(response.message);
+                } else {
+                    audio_success.play(); toastr.success(response.message);
+                    showTerimaList();
+                    loadTerimaList();
+                }
+            },
+            error: function (response) {
+                $('#loading').removeClass('show');
+                audio_error.play();
+                toastr.error(response.responseJSON && response.responseJSON.message ? response.responseJSON.message : 'Terjadi kesalahan');
             }
         });
     }

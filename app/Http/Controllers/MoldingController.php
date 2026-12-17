@@ -2167,6 +2167,187 @@ class MoldingController extends Controller
         }
     }
 
+    public function fetchMoldingReceiveList()
+    {
+        try {
+            $data = DB::table('molding_receives')
+                ->select('id', 'fixed_asset_number', 'molding_name', 'send_date', 'receive_date', 'property_receipt', 'attachment')
+                ->orderBy('fixed_asset_number')
+                ->get();
+
+            return response()->json([
+                'status' => true,
+                'data' => $data,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => false,
+                'message' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    public function fetchMoldingReceiveFotos()
+    {
+        try {
+            $directory = public_path('workshop/molding/file_penerimaan');
+
+            $file_names = DB::table('molding_receives')
+                ->whereNotNull('attachment')
+                ->where('attachment', '!=', '')
+                ->distinct()
+                ->pluck('attachment')
+                ->map(function ($name) { return basename((string) $name); })
+                ->unique()
+                ->values()
+                ->toArray();
+
+            $fotos = [];
+            $missing = [];
+            foreach ($file_names as $name) {
+                if (is_file($directory . DIRECTORY_SEPARATOR . $name)) {
+                    $fotos[$name] = url('workshop/molding/file_penerimaan/' . $name);
+                } else {
+                    $missing[] = $name;
+                }
+            }
+
+            if (!empty($missing)) {
+                $token = $this->miraiApiLogin();
+                $result = $this->miraiApiGet('fetch/pengiriman_molding_attachment/' . implode(',', $missing), $token);
+
+                if (!is_dir($directory) && !mkdir($directory, 0755, true) && !is_dir($directory)) {
+                    throw new \Exception('Gagal membuat folder attachment');
+                }
+
+                foreach (($result->data ?? []) as $item) {
+                    $name = basename((string) ($item->filename ?? ''));
+                    $bytes = base64_decode((string) ($item->base64 ?? ''), true);
+                    if ($name === '' || $bytes === false || file_put_contents($directory . DIRECTORY_SEPARATOR . $name, $bytes) === false) {
+                        continue;
+                    }
+                    $fotos[$name] = url('workshop/molding/file_penerimaan/' . $name);
+                }
+            }
+
+            return response()->json([
+                'status' => true,
+                'fotos' => $fotos,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => false,
+                'message' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    private function miraiApiLogin()
+    {
+        $curl = curl_init();
+
+        curl_setopt($curl, CURLOPT_URL, 'http://api.bridgeforvendor.com/public/api/login?username=PI2009022&password=PI2009022');
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($curl, CURLOPT_ENCODING, '');
+        curl_setopt($curl, CURLOPT_MAXREDIRS, 10);
+        curl_setopt($curl, CURLOPT_TIMEOUT, 0);
+        curl_setopt($curl, CURLOPT_FOLLOWLOCATION, true);
+        curl_setopt($curl, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
+        curl_setopt($curl, CURLOPT_CUSTOMREQUEST, 'POST');
+        curl_setopt($curl, CURLOPT_HTTPHEADER, array(
+            'Accept: */*',
+            'User-Agent: PostmanRuntime/7.43.0',
+        ));
+
+        curl_setopt($curl, CURLINFO_HEADER_OUT, true);
+        $response = curl_exec($curl);
+        $httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+        $primaryIp = curl_getinfo($curl, CURLINFO_PRIMARY_IP);
+        $requestHeaders = curl_getinfo($curl, CURLINFO_HEADER_OUT);
+        $curlError = curl_error($curl);
+        curl_close($curl);
+
+        if ($response === false) {
+            throw new \Exception('Login ke API Mirai gagal: ' . $curlError);
+        }
+
+        $login = json_decode($response);
+        if (empty($login->access_token)) {
+            throw new \Exception('Login ke API Mirai gagal (HTTP ' . $httpCode . ', IP ' . $primaryIp . ', REQUEST ' . $requestHeaders . '): ' . substr($response, 0, 300));
+        }
+
+        return $login->access_token;
+    }
+
+    private function miraiApiGet($endpoint, $token)
+    {
+        $curl = curl_init();
+        curl_setopt_array($curl, [
+            CURLOPT_URL => 'http://api.bridgeforvendor.com/public/api/' . $endpoint,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_CUSTOMREQUEST => 'GET',
+            CURLOPT_HTTPHEADER => ['Accept: application/json', 'Authorization: Bearer ' . $token],
+        ]);
+        $response = curl_exec($curl);
+        curl_close($curl);
+
+        return json_decode($response);
+    }
+
+    public function postTerimaMolding(Request $request)
+    {
+        $request->validate([
+            'id' => ['required', 'integer', 'exists:molding_receives,id'],
+            'receive_date' => ['required', 'date'],
+            'property_receipt' => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
+        ]);
+
+        try {
+            $receive = DB::table('molding_receives')->where('id', $request->id)->first();
+
+            if (!$request->hasFile('property_receipt') && !$receive->property_receipt) {
+                return response()->json([
+                    'status' => false,
+                    'message' => 'Property Receipt harus diisi.',
+                ]);
+            }
+
+            $data = [
+                'receive_date' => date('Y-m-d', strtotime($request->receive_date)),
+                'updated_by' => Auth::user()->name,
+                'updated_at' => date('Y-m-d H:i:s'),
+            ];
+
+            if ($request->hasFile('property_receipt')) {
+                $file = $request->file('property_receipt');
+                $file_name = 'property_receipt_' . $receive->id . '_' . time() . '.' . $file->getClientOriginalExtension();
+                $file->move(public_path('workshop/molding/property_receipt'), $file_name);
+
+                if ($receive->property_receipt) {
+                    $old_file = public_path('workshop/molding/property_receipt/' . $receive->property_receipt);
+                    if (is_file($old_file)) {
+                        unlink($old_file);
+                    }
+                }
+
+                $data['property_receipt'] = $file_name;
+            }
+
+            DB::table('molding_receives')->where('id', $receive->id)->update($data);
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Penerimaan molding berhasil disimpan',
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => false,
+                'message' => $e->getMessage(),
+            ]);
+        }
+    }
+
     public function approvalPengiriman($status, $id)
     {
         try {
