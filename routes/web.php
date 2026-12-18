@@ -764,6 +764,7 @@ Route::post('post/diagnose_molding/kerusakan', 'App\Http\Controllers\MoldingCont
 Route::get('get/molding/pengiriman', 'App\Http\Controllers\MoldingController@getPengiriman');
 Route::post('post/molding/pengiriman', 'App\Http\Controllers\MoldingController@postPengiriman');
 Route::post('post/molding/pengiriman/kirim', 'App\Http\Controllers\MoldingController@postPengirimanKirim');
+Route::post('post/molding/pengiriman/edit_lampiran', 'App\Http\Controllers\MoldingController@postEditPengirimanLampiran');
 Route::get('approval/molding/pengiriman/{status}/{id}', 'App\Http\Controllers\MoldingController@approvalPengiriman');
 
 Route::get('fetch/diagnose_molding/molding_receive_list', 'App\Http\Controllers\MoldingController@fetchMoldingReceiveList');

@@ -774,21 +774,65 @@
                 <div id="div_bc_27" style="display:none;">
                     <div class="ff">
                         <label>Dokumen BC 2.7 <span class="req">*</span></label>
-                        <input type="file" id="bc_27_buat_kirim" accept="application/pdf">
+                        <input type="file" id="bc_27_buat_kirim" accept="application/pdf,image/*">
                     </div>
                 </div>
                 <div class="ff">
                     <label>Surat Jalan <span class="req">*</span></label>
-                    <input type="file" id="surat_jalan_buat_kirim">
+                    <input type="file" id="surat_jalan_buat_kirim" accept="application/pdf,image/*">
                 </div>
                 <div class="ff" style="margin-bottom:0;">
                     <label>Foto Packing <span class="req">*</span></label>
-                    <input type="file" id="foto_packing_buat_kirim" accept="image/*">
+                    <input type="file" id="foto_packing_buat_kirim" accept="application/pdf,image/*">
                 </div>
             </div>
             <div class="mf">
                 <button type="button" class="btn-mf-cancel" data-dismiss="modal" data-bs-dismiss="modal"><i class="fas fa-times"></i> Batal</button>
                 <button class="btn-mf-green" onclick="buat_pengiriman()"><i class="fas fa-paper-plane"></i> Kirim</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{-- ══════════════════════════════════════
+     MODAL: EDIT LAMPIRAN PENGIRIMAN
+══════════════════════════════════════ --}}
+<div class="modal fade" id="modalEditLampiran" tabindex="-1">
+    <div class="modal-dialog" style="max-width:500px">
+        <div class="modal-content">
+            <div class="mh">
+                <h4><i class="fas fa-pen" style="margin-right:8px;opacity:.8;"></i> Edit Lampiran Pengiriman</h4>
+                <button type="button" class="mh-close" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <div class="mb">
+                <input type="hidden" id="edit_lampiran_id">
+                <div style="background:#f7fafc;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px;">
+                    <div><strong>No Fixed Asset:</strong> <span id="edit_lampiran_fa_number">—</span></div>
+                    <div><strong>Nama Molding:</strong> <span id="edit_lampiran_nama_molding">—</span></div>
+                    <div><strong>Tanggal Dibuat:</strong> <span id="edit_lampiran_created_at">—</span></div>
+                </div>
+                <p style="font-size:12.5px;color:#718096;margin-bottom:16px;">Pilih dokumen yang ingin diganti. Dokumen yang tidak dipilih tetap digunakan. Setelah disimpan, status menjadi Approval.</p>
+                <div id="div_bc_27_edit" style="display:none;">
+                    <div class="ff">
+                        <label>Dokumen BC 2.7</label>
+                        <div id="current_bc_27_edit" style="font-size:12px;margin-bottom:6px;"></div>
+                        <input type="file" id="bc_27_edit_kirim" accept="application/pdf,image/*">
+                    </div>
+                </div>
+                <div class="ff">
+                    <label>Surat Jalan</label>
+                    <div id="current_surat_jalan_edit" style="font-size:12px;margin-bottom:6px;"></div>
+                    <input type="file" id="surat_jalan_edit_kirim" accept="application/pdf,image/*">
+                </div>
+                <div class="ff" style="margin-bottom:0;">
+                    <label>Foto Packing</label>
+                    <div id="current_foto_packing_edit" style="font-size:12px;margin-bottom:6px;"></div>
+                    <input type="file" id="foto_packing_edit_kirim" accept="application/pdf,image/*">
+                </div>
+            </div>
+            <div class="mf">
+                <button type="button" class="btn-mf-cancel" data-dismiss="modal" data-bs-dismiss="modal"><i class="fas fa-times"></i> Batal</button>
+                <button class="btn-mf-green" onclick="edit_lampiran()"><i class="fas fa-save"></i> Simpan</button>
             </div>
         </div>
     </div>
@@ -1197,6 +1241,7 @@
             if (result.status) {
                 var body = '';
                 $.each(result.datas, function (key, value) {
+                    pengirimanCache[value.id] = value;
                     body += '<tr>';
                     body += '<td>' + (key + 1) + '</td>';
                     body += '<td>' + value.created_at + '</td>';
@@ -1217,10 +1262,15 @@
                     var sp = !value.status ? "<span class='s-wait'>Menunggu</span>"
                            : value.status == 'Rejected' ? "<span class='s-rej'>Rejected</span>"
                            : "<span class='s-sent'>" + value.status + "</span>";
+                    if (value.status == 'Rejected' && value.comment) {
+                        sp += "<div style='font-size:11.5px;color:#9b2c2c;margin-top:4px;max-width:180px;white-space:normal;'>" + $('<div>').text(value.comment).html() + "</div>";
+                    }
                     body += '<td>' + sp + '</td>';
 
-                    if (!value.status || value.status == 'Rejected') {
+                    if (!value.status) {
                         body += '<td><button class="btn-kirim-sm" onclick="kirim(' + value.id + ')"><i class="fas fa-paper-plane"></i> Kirim</button></td>';
+                    } else if (value.status == 'Rejected') {
+                        body += '<td><button class="btn-kirim-sm" style="background:#fef3c7;color:#92400e;" onclick="modal_edit_lampiran(' + value.id + ')"><i class="fas fa-pen"></i> Edit Lampiran</button></td>';
                     } else {
                         body += '<td></td>';
                     }
@@ -1508,6 +1558,66 @@
                         toastr.error(res.message); audio_error.play();
                     }
                 });
+            }
+        });
+    }
+
+    var pengirimanCache = {};
+
+    function renderCurrentDocs(target, docs, type) {
+        var links = [];
+        $.each(docs, function (k, v) {
+            var key = Object.keys(v)[0];
+            if (key == type) {
+                links.push('<a class="doc-chip" href="{{ url("workshop/molding/file_pengiriman/") }}/' + key + '/' + v[key] + '" target="_blank"><i class="fas fa-file"></i> ' + v[key] + '</a>');
+            }
+        });
+        $(target).html(links.length ? 'Saat ini: ' + links.join(' ') : '<span style="color:#a0aec0;">Belum ada dokumen</span>');
+    }
+
+    function modal_edit_lampiran(id) {
+        var row = pengirimanCache[id] || {};
+        var docs = JSON.parse(row.document || '[]');
+        $('#edit_lampiran_id').val(id);
+        $('#edit_lampiran_fa_number').text($('#fa_number_kirim').text());
+        $('#edit_lampiran_nama_molding').text($('#nama_molding_kirim').text());
+        $('#edit_lampiran_created_at').text(row.created_at || '—');
+        $('#surat_jalan_edit_kirim, #foto_packing_edit_kirim, #bc_27_edit_kirim').val('');
+        renderCurrentDocs('#current_surat_jalan_edit', docs, 'surat_jalan');
+        renderCurrentDocs('#current_foto_packing_edit', docs, 'foto_packing');
+        renderCurrentDocs('#current_bc_27_edit', docs, 'bc_27');
+        $('#kawasan_kirim').val() == 'KB' ? $('#div_bc_27_edit').show() : $('#div_bc_27_edit').hide();
+        $('#modalEditLampiran').modal('show');
+    }
+
+    function edit_lampiran() {
+        var formData = new FormData();
+        var hasFile = false;
+        formData.append('id', $('#edit_lampiran_id').val());
+        $.each(['surat_jalan_edit_kirim', 'foto_packing_edit_kirim', 'bc_27_edit_kirim'], function (i, inputId) {
+            var file = $('#' + inputId)[0].files[0];
+            if (file) { formData.append(inputId, file); hasFile = true; }
+        });
+        if (!hasFile) { audio_error.play(); toastr.error('Pilih minimal satu dokumen untuk diganti'); return; }
+
+        $('#loading').addClass('show');
+        $.ajax({
+            url: '{{ url('post/molding/pengiriman/edit_lampiran') }}', type: 'POST',
+            contentType: false, processData: false, data: formData,
+            success: function (response) {
+                $('#loading').removeClass('show');
+                if (!response.status) {
+                    audio_error.play(); toastr.error(response.message);
+                } else {
+                    audio_success.play(); toastr.success(response.message);
+                    $('#modalEditLampiran').modal('hide');
+                    modal_kirim($('#fa_number_kirim').text(), $('#nama_molding_kirim').text(), $('#kawasan_kirim').val());
+                }
+            },
+            error: function (response) {
+                $('#loading').removeClass('show');
+                audio_error.play();
+                toastr.error(response.responseJSON && response.responseJSON.message ? response.responseJSON.message : 'Terjadi kesalahan');
             }
         });
     }

@@ -2081,6 +2081,12 @@ class MoldingController extends Controller
 
     public function postPengiriman(Request $request)
     {
+        $request->validate([
+            'surat_jalan_buat_kirim' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,gif,webp'],
+            'foto_packing_buat_kirim' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,gif,webp'],
+            'bc_27_buat_kirim' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,gif,webp'],
+        ]);
+
         try {
             $document = [];
 
@@ -2158,6 +2164,79 @@ class MoldingController extends Controller
                 'status' => true,
                 'message' => 'Successfully Send Email',
                 'data' => $data_molding
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => false,
+                'message' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    public function postEditPengirimanLampiran(Request $request)
+    {
+        $request->validate([
+            'id' => ['required', 'integer'],
+            'surat_jalan_edit_kirim' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,gif,webp'],
+            'foto_packing_edit_kirim' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,gif,webp'],
+            'bc_27_edit_kirim' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,gif,webp'],
+        ]);
+
+        try {
+            $send = DB::table('molding_sends')->where('id', $request->id)->first();
+            if (!$send || $send->status != 'Rejected') {
+                return response()->json([
+                    'status' => false,
+                    'message' => 'Hanya pengiriman berstatus Rejected yang dapat diubah lampirannya',
+                ]);
+            }
+
+            // input name => document type (also the storage folder)
+            $uploads = [
+                'surat_jalan_edit_kirim' => 'surat_jalan',
+                'foto_packing_edit_kirim' => 'foto_packing',
+                'bc_27_edit_kirim' => 'bc_27',
+            ];
+
+            $document = [];
+            foreach (json_decode($send->document ?: '[]', true) ?: [] as $item) {
+                $document = array_merge($document, $item);
+            }
+
+            $replaced = 0;
+            foreach ($uploads as $input => $type) {
+                if (!$request->hasFile($input)) {
+                    continue;
+                }
+                $file = $request->file($input);
+                $file_name = $type.'_'.time().'.'.$file->getClientOriginalExtension();
+                $file->move(public_path('workshop/molding/file_pengiriman/'.$type), $file_name);
+                $document[$type] = $file_name;
+                $replaced++;
+            }
+
+            if ($replaced === 0) {
+                return response()->json([
+                    'status' => false,
+                    'message' => 'Pilih minimal satu dokumen untuk diganti',
+                ]);
+            }
+
+            $document_list = [];
+            foreach ($document as $key => $file_name) {
+                $document_list[] = [$key => $file_name];
+            }
+
+            // status goes to Approval directly, the shipment date is kept
+            DB::table('molding_sends')->where('id', $request->id)->update([
+                'document' => json_encode($document_list),
+                'status' => 'Approval',
+                'updated_at' => date('Y-m-d H:i:s'),
+            ]);
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Lampiran pengiriman berhasil diperbarui',
             ]);
         } catch (\Exception $e) {
             return response()->json([
