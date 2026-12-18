@@ -2378,7 +2378,7 @@ class MoldingController extends Controller
     {
         $request->validate([
             'id' => ['required', 'integer', 'exists:molding_receives,id'],
-            'receive_date' => ['required', 'date'],
+            'receive_date' => ['required', 'date', 'before_or_equal:today'],
             'property_receipt' => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
         ]);
 
