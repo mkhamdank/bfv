@@ -2400,15 +2400,16 @@ class MoldingController extends Controller
 
             if ($request->hasFile('property_receipt')) {
                 $file = $request->file('property_receipt');
-                $file_name = 'property_receipt_' . $receive->id . '_' . time() . '.' . $file->getClientOriginalExtension();
-                $file->move(public_path('workshop/molding/property_receipt'), $file_name);
+                $file_name = preg_replace('/[^A-Za-z0-9_-]/', '', $receive->fixed_asset_number) . '_' . date('Y-m-d', strtotime($receive->send_date)) . '.pdf';
 
-                if ($receive->property_receipt) {
+                if ($receive->property_receipt && $receive->property_receipt !== $file_name) {
                     $old_file = public_path('workshop/molding/property_receipt/' . $receive->property_receipt);
                     if (is_file($old_file)) {
                         unlink($old_file);
                     }
                 }
+
+                $file->move(public_path('workshop/molding/property_receipt'), $file_name);
 
                 $data['property_receipt'] = $file_name;
             }
