@@ -251,7 +251,7 @@
     {{-- PAGE HEADER --}}
     <div class="page-header-modern">
         <div class="header-left">
-			<?php if (in_array($username, $all_username)) { ?>
+			<?php if (in_array($username, $driver_all)) { ?>
             <div class="badge-tag">
                 <i class="fas fa-car"></i>&nbsp; Driver
             </div>
@@ -278,17 +278,29 @@
         <div class="menu-card-header">
             <span class="dot"></span>
 			<!-- atau -->
-			 <?php if (in_array($username, $all_username) || in_array($username, $driver_reguler)) { ?>
+			 <?php if (in_array($username, $driver_all) || in_array($username, $driver_reguler)) { ?>
             <h4><i class="fas fa-th-large" style="color:#605ca8;"></i>&nbsp; Menu Driver</h4>
 			 <?php } else { ?>
 			<h4><i class="fas fa-th-large" style="color:#605ca8;"></i>&nbsp; Menu Dashboard</h4>
 			 <?php } ?>
         </div>
         <div class="menu-card-body">
-			<?php if (in_array($username, $all_username)) { ?>
+			<?php if (in_array($username, $driver_all)) { ?>
+            {{-- Log Book Driver --}}
+            {{-- <a href="{{ url('driver/logbook') }}" class="driver-menu-btn">
+                <div class="btn-icon blue">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="btn-content">
+                    <span class="btn-title">Log Book Driver</span>
+                    <span class="btn-desc">Lihat dan kelola log book driver harian</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a> --}}
+
             {{-- Tugas Driver --}}
             <a href="{{ url('index/driver/job') }}" class="driver-menu-btn">
-                <div class="btn-icon purple">
+                <div class="btn-icon green">
                     <i class="fas fa-clipboard-list"></i>
                 </div>
                 <div class="btn-content">
@@ -358,6 +370,9 @@
                 </div>
                 <i class="fas fa-chevron-right btn-arrow"></i>
             </a>
+			<?php } ?>
+
+            <?php if (in_array($username, ['RK'])) { ?>
 			<?php } ?>
 
 
