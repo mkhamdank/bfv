@@ -174,6 +174,20 @@
         .vfi-menu-btn:hover .btn-arrow {
             transform: translateX(3px); color: #2d6bc4;
         }
+
+        /* ── STANDARD BORDER: Process / Display / Report (incoming = dashed) ── */
+        .vfi-columns > div:nth-child(1) .vfi-menu-btn,
+        .row > div:nth-child(1) .vfi-menu-btn { border: 2px solid #2d6bc4 !important; }
+        .vfi-columns > div:nth-child(2) .vfi-menu-btn,
+        .row > div:nth-child(2) .vfi-menu-btn { border: 2px solid #16a34a !important; }
+        .vfi-columns > div:nth-child(3) .vfi-menu-btn,
+        .row > div:nth-child(3) .vfi-menu-btn { border: 2px solid #b7740a !important; }
+        .vfi-columns > div:nth-child(n) .vfi-menu-btn[href*="incoming"],
+        .row > div:nth-child(n) .vfi-menu-btn[href*="incoming"] { border-style: dashed !important; }
+        .vfi-columns > div:nth-child(n) .vfi-menu-btn[href*="case"],
+        .row > div:nth-child(n) .vfi-menu-btn[href*="case"] { border-style: dashed !important; }
+        .vfi-columns > div:nth-child(n) .vfi-menu-btn[href*="return"],
+        .row > div:nth-child(n) .vfi-menu-btn[href*="return"] { border-style: dashed !important; }
     </style>
 @stop
 
@@ -210,7 +224,7 @@
                         <h5>Process</h5>
                     </div>
 
-                    <a href="{{ url('vfi/index/true') }}" class="vfi-menu-btn">
+                    <a href="{{ url('vfi/index/true') }}" class="vfi-menu-btn" style="border: 2px solid #8b5cf6;">
                         <div class="btn-icon"><i class="fas fa-edit"></i></div>
                         <div class="btn-text">
                             <span class="btn-label">Input VFI</span>
@@ -229,7 +243,7 @@
                         <h5>Display</h5>
                     </div>
 
-                    <a href="{{ url('vfi/index/ng_rate/true') }}" class="vfi-menu-btn">
+                    <a href="{{ url('vfi/index/ng_rate/true') }}" class="vfi-menu-btn" style="border: 2px solid #8b5cf6;">
                         <div class="btn-icon"><i class="fas fa-chart-line"></i></div>
                         <div class="btn-text">
                             <span class="btn-label">Production NG Rate</span>
@@ -238,10 +252,28 @@
                         <i class="fas fa-chevron-right btn-arrow"></i>
                     </a>
 
-                    <a href="{{ url('vfi/index/pareto/true') }}" class="vfi-menu-btn">
+                    <a href="{{ url('vfi/index/pareto/true') }}" class="vfi-menu-btn" style="border: 2px solid #8b5cf6;">
                         <div class="btn-icon"><i class="fas fa-chart-bar"></i></div>
                         <div class="btn-text">
                             <span class="btn-label">Production Pareto</span>
+                            <span class="btn-sub">{{ Auth::user()->name }}</span>
+                        </div>
+                        <i class="fas fa-chevron-right btn-arrow"></i>
+                    </a>
+
+                    <a href="{{ url('/index/incoming/ng_rate/true') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                        <div class="btn-icon"><i class="fas fa-industry"></i></div>
+                        <div class="btn-text">
+                            <span class="btn-label">Incoming NG Rate PT. TRUE At YMPI</span>
+                            <span class="btn-sub">{{ Auth::user()->name }}</span>
+                        </div>
+                        <i class="fas fa-chevron-right btn-arrow"></i>
+                    </a>
+
+                    <a href="{{ url('/index/incoming/pareto/true') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                        <div class="btn-icon"><i class="fas fa-chart-pie"></i></div>
+                        <div class="btn-text">
+                            <span class="btn-label">Incoming Pareto PT. TRUE At YMPI</span>
                             <span class="btn-sub">{{ Auth::user()->name }}</span>
                         </div>
                         <i class="fas fa-chevron-right btn-arrow"></i>
@@ -257,10 +289,18 @@
                         <h5>Report</h5>
                     </div>
 
-                    <a href="{{ url('vfi/index/true/report') }}" class="vfi-menu-btn">
+                    <a href="{{ url('vfi/index/true/report') }}" class="vfi-menu-btn" style="border: 2px solid #8b5cf6;">
                         <div class="btn-icon"><i class="fas fa-copy"></i></div>
                         <div class="btn-text">
                             <span class="btn-label">Report Production Check</span>
+                            <span class="btn-sub">{{ Auth::user()->name }}</span>
+                        </div>
+                        <i class="fas fa-chevron-right btn-arrow"></i>
+                    </a>
+                    <a href="{{ url('index/incoming/true/report') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                        <div class="btn-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <div class="btn-text">
+                            <span class="btn-label">Report Incoming Check At YMPI</span>
                             <span class="btn-sub">{{ Auth::user()->name }}</span>
                         </div>
                         <i class="fas fa-chevron-right btn-arrow"></i>
@@ -273,6 +313,488 @@
     <?php endif; ?>
 
 
+    <?php if (Auth::user()->username == 'arisa'): ?>
+    <div class="vfi-columns">
+
+        {{-- PROCESS ARISA --}}
+        <div>
+            <div class="vfi-col-header">
+                <div class="col-icon green">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h5>Process ARISA</h5>
+            </div>
+
+            <a href="{{ url('/index/kensa/arisa') }}" class="vfi-menu-btn" style="border: 2px solid #0e691e;">
+                <div class="btn-icon"><i class="fas fa-search"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Production Check ARISA</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/outgoing/arisa/input') }}" class="vfi-menu-btn" style="border: 2px solid #0e691e;">
+                <div class="btn-icon"><i class="fas fa-clipboard-check"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">QC Final Check ARISA</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+        </div>
+
+        {{-- DISPLAY ARISA --}}
+        <div>
+            <div class="vfi-col-header">
+                <div class="col-icon red">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h5>Display ARISA</h5>
+            </div>
+
+            <a href="{{ url('/index/outgoing/ng_rate/arisa') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-percentage"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Production NG Rate ARISA</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/outgoing/pareto/arisa') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-chart-pie"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Production Pareto ARISA</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            {{-- <a href="{{ url('/index/outgoing/lot_status/arisa') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-tasks"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Lot Monitoring ARISA</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a> --}}
+            <a href="{{ url('/index/incoming/pareto/arisa') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-chart-pie"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Pareto Incoming Check PT. ARISA At YMPI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/incoming/ng_rate/arisa') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-percentage"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">NG Rate Incoming Check PT. ARISA At YMPI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+        </div>
+
+        {{-- REPORT ARISA --}}
+        <div>
+            <div class="vfi-col-header">
+                <div class="col-icon yellow">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h5>Report ARISA</h5>
+            </div>
+
+            <a href="{{ url('/index/kensa/arisa/report') }}" class="vfi-menu-btn" style="border: 2px solid #8b5cf6;">
+                <div class="btn-icon"><i class="fas fa-copy"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Report Production Check ARISA</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/outgoing/arisa/report') }}" class="vfi-menu-btn" style="border: 2px solid #8b5cf6;">
+                <div class="btn-icon"><i class="fas fa-copy"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Report QC Final ARISA</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/incoming/arisa/report') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                <div class="btn-icon"><i class="fas fa-clipboard-list"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Report Incoming Check ARISA At YMPI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+        </div>
+
+    </div>
+
+
+    <?php endif; ?>
+    <?php if (Auth::user()->username == 'CRESTEC'): ?>
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="vfi-col-header">
+                <div class="col-icon yellow">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h5>Process CRESTEC</h5>
+            </div>
+
+            <a href="{{ url('/index/outgoing/crestec/master_defect') }}" class="vfi-menu-btn" style="border: 2px solid #0e691e;">
+                <div class="btn-icon"><i class="fas fa-clipboard-list"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Master Defect</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/outgoing/crestec/input') }}" class="vfi-menu-btn" style="border: 2px solid #0e691e;">
+                <div class="btn-icon"><i class="fas fa-clipboard-list"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Sortir Produksi CRESTEC INDONESIA</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/outgoing/crestec/sampling') }}" class="vfi-menu-btn" style="border: 2px solid #0e691e;">
+                <div class="btn-icon"><i class="fas fa-clipboard-list"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">QC Sampling CRESTEC INDONESIA</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+        </div>
+
+        <div class="col-sm-4">
+            <div class="vfi-col-header">
+                <div class="col-icon yellow">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h5>Display CRESTEC</h5>
+            </div>
+
+            <a href="{{ url('/index/outgoing/ng_rate/crestec') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-chart-bar"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Prod. NG Rate CRESTEC INDONESIA</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/outgoing/pareto/crestec') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-chart-bar"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Prod. Pareto CRESTEC INDONESIA</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/incoming/pareto/crestec') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-chart-pie"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Pareto Incoming Check PT. CRESTEC INDONESIA At YMPI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/incoming/ng_rate/crestec') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-percentage"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">NG Rate Incoming Check PT. CRESTEC INDONESIA At YMPI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+        </div>
+
+        <div class="col-sm-4">
+            <div class="vfi-col-header">
+                <div class="col-icon yellow">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h5>Report CRESTEC</h5>
+            </div>
+
+            <a href="{{ url('/index/kensa/crestec/report') }}" class="vfi-menu-btn" style="border: 2px solid #8b5cf6;">
+                <div class="btn-icon"><i class="fas fa-copy"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Report Production Check PT. CRESTEC INDONESIA</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/sampling/crestec/report') }}" class="vfi-menu-btn" style="border: 2px solid #8b5cf6;">
+                <div class="btn-icon"><i class="fas fa-copy"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Report QC Sampling PT. CRESTEC INDONESIA</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/incoming/crestec/report') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                <div class="btn-icon"><i class="fas fa-clipboard-list"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Report Incoming Check PT. CRESTEC INDONESIA At YMPI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+        </div>
+    </div>
+
+    
+    <?php endif; ?>
+    <?php if (Auth::user()->username == 'kbi'): ?>
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="vfi-col-header">
+                <div class="col-icon blue">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h5>Process KBI</h5>
+            </div>
+
+            <a href="{{ url('/index/production_check/kbi_1') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                <div class="btn-icon"><i class="fas fa-tasks"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Inspection By Production Pos 1</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/production_check/kbi_2') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                <div class="btn-icon"><i class="fas fa-tasks"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Inspection By Production Pos 2</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/production_check/kbi_3') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                <div class="btn-icon"><i class="fas fa-tasks"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Inspection By Production Pos 3</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/production_check/kbi_4') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                <div class="btn-icon"><i class="fas fa-tasks"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Inspection By Production Pos 4</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/serial_number/kbi') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                <div class="btn-icon"><i class="fas fa-barcode"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Inventory ID PT. KBI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/kensa/kbi') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                <div class="btn-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">FG Check KBI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+        </div>
+
+        <div class="col-sm-4">
+            <div class="vfi-col-header">
+                <div class="col-icon red">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h5>Display KBI</h5>
+            </div>
+
+            <a href="{{ url('/index/outgoing/ng_rate/kbi') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-percentage"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">FG NG Rate KBI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/outgoing/pareto/kbi') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-chart-pie"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">FG Pareto KBI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/incoming/pareto/kbi') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-chart-pie"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Pareto Incoming Check PT. KBI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/incoming/ng_rate/kbi') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-percentage"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">NG Rate Incoming Check PT. KBI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+        </div>
+
+        <div class="col-sm-4">
+            <div class="vfi-col-header">
+                <div class="col-icon yellow">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h5>Report KBI</h5>
+            </div>
+
+            <a href="{{ url('/index/production_check/kbi_report') }}" class="vfi-menu-btn" style="border: 2px solid #8b5cf6;">
+                <div class="btn-icon"><i class="fas fa-copy"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Report Inspection By Production KBI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/kensa/kbi/report') }}" class="vfi-menu-btn" style="border: 2px solid #8b5cf6;">
+                <div class="btn-icon"><i class="fas fa-copy"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Report FG Check KBI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/incoming/kbi/report') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                <div class="btn-icon"><i class="fas fa-clipboard-list"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Report Incoming Check KBI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/case_ng/kbi') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                <div class="btn-icon"><i class="fas fa-clipboard-list"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Report NG Case KBI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/return/kbi') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                <div class="btn-icon"><i class="fas fa-clipboard-list"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Report Return KBI</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+        </div>
+    </div>
+
+
+    <?php endif; ?>
+
+    <?php if (Auth::user()->username == 'rk'): ?>
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="vfi-col-header">
+                <div class="col-icon blue">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h5>Process RK</h5>
+            </div>
+
+            <a href="{{ url('/index/outgoing/rk/input') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                <div class="btn-icon"><i class="fas fa-tasks"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Input VFI CV. RK</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+        </div>
+
+        <div class="col-sm-4">
+            <div class="vfi-col-header">
+                <div class="col-icon red">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h5>Display RK</h5>
+            </div>
+
+            <a href="{{ url('/index/outgoing/ng_rate/rk') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-percentage"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Production NG Rate CV. RK</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/outgoing/pareto/rk') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-chart-pie"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Production Pareto CV. RK</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/incoming/pareto/rk') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-chart-pie"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Pareto Incoming Check CV. RK</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/incoming/ng_rate/rk') }}" class="vfi-menu-btn" style="border: 2px solid #e61010;">
+                <div class="btn-icon"><i class="fas fa-percentage"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">NG Rate Incoming Check CV. RK</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+        </div>
+
+        <div class="col-sm-4">
+            <div class="vfi-col-header">
+                <div class="col-icon yellow">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h5>Report RK</h5>
+            </div>
+
+            <a href="{{ url('/index/kensa/rk/report') }}" class="vfi-menu-btn" style="border: 2px solid #8b5cf6;">
+                <div class="btn-icon"><i class="fas fa-copy"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Report Production Check CV. RK</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+            <a href="{{ url('/index/incoming/rk/report') }}" class="vfi-menu-btn" style="border: 2px solid #0b97f5;">
+                <div class="btn-icon"><i class="fas fa-clipboard-list"></i></div>
+                <div class="btn-text">
+                    <span class="btn-label">Report Incoming Check RK</span>
+                    <span class="btn-sub">{{ Auth::user()->name }}</span>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+        </div>
+    </div>
+
+
+    <?php endif; ?>
 </div>
 @endsection
 

@@ -11,7 +11,7 @@
     <link rel="icon" href="{{ url('img/bridgesmall.png') }}">
 
     <!-- Title -->
-    <title>
+    <title id="pageTitle">
         @if (isset($title))
             {{ $title }}
         @else
@@ -33,6 +33,8 @@
     <link href="{{ url('adminlte/plugins/select2/css/select2.min.css') }}" rel="stylesheet">
 
     @yield('styles')
+    @include('components.global_loading_styles')
+    @include('components.global_loading')
 
     <!-- Scripts -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])

@@ -409,8 +409,6 @@
 		$.get('{{ url("fetch/kensa/serial_number/true") }}',  function(result, status, xhr){
 			if(result.status){
 				$('#serial_number').html(result.serial_number);
-		// 		$('#op2').html(result.employee.name);
-		// 		$('#employee_id').val(result.employee.employee_id);
 			}
 			else{
 				audio_error.play();
@@ -432,43 +430,11 @@
 		$('#serial_number').html('');
 		var jumlah_ng = '{{$nomor+1}}';
 		for (var i = 1; i <= jumlah_ng; i++ ) {
-			// for (var j = 0; j < ng_name.length; j++ ) {
-				$('#count'+i).html(0);
-			// }
+			$('#count'+i).html(0);
 		}
 	}
 
 	var audio_error = new Audio('{{ url("sounds/error.mp3") }}');
-
-	// $('#operator').keydown(function(event) {
-	// 	if (event.keyCode == 13 || event.keyCode == 9) {
-	// 		// if($("#operator").val().length >= 8){
-	// 			// var data = {
-	// 			// 	employee_id : $("#operator").val(),
-	// 			// }
-				
-	// 			// $.get('{{ url("scan/injeksi/operator") }}', data, function(result, status, xhr){
-	// 			// 	if(result.status){
-	// 					$('#modalOperator').modal('hide');
-	// 			// 		$('#op').html(result.employee.employee_id);
-	// 			// 		$('#op2').html(result.employee.name);
-	// 			// 		$('#employee_id').val(result.employee.employee_id);
-	// 			// 	}
-	// 			// 	else{
-	// 			// 		audio_error.play();
-	// 			// 		openErrorGritter('Error', result.message);
-	// 			// 		$('#operator').val('');
-	// 			// 	}
-	// 			// });
-	// 			$('#op').html($('#operator').val());
-	// 		// }
-	// 		// else{
-	// 		// 	// openErrorGritter('Error!', 'Employee ID Invalid.');
-	// 		// 	audio_error.play();
-	// 		// 	$("#operator").val("");
-	// 		// }			
-	// 	}
-	// });
 
 	function selectMaterial(material) {
 		var material_number = material.split(' - ')[0];
@@ -487,22 +453,6 @@
 			}else{
 			}
 		});
-	}
-
-	function showModalNg(ng_name) {
-		
-	}
-
-	function confNgTemp() {
-		
-	}
-
-	function fetchNgTemp() {
-		
-	}
-
-	function deleteNgTemp(id) {
-		
 	}
 
 	function checkQty(value) {
@@ -603,10 +553,6 @@
 		return year + "-" + month + "-" + day + " " + h + ":" + m + ":" + s;
 	}
 
-	function ng_list() {
-		
-	}
-
 	function confirmNgLog() {
 		$('#loading').show();
 		if ($('#material_description').text() == "-" || $('#qty_check').val() == "") {
@@ -664,10 +610,5 @@
 			});
 		}
 	}
-
-	function fetchDetailRecord() {
-		
-	}
-
 </script>
 @endsection

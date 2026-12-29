@@ -62,7 +62,15 @@
         .page-break {
           page-break-after: always;
         }
-	</style>
+	
+/* Print-safe modern visual hierarchy; retain fixed paper table widths and pagination. */
+body{font-family:Arial,Helvetica,sans-serif;color:#28334d;font-size:11px;background:#fff}
+h2{color:#39356f;font-size:17px;letter-spacing:.3px;margin:12px 0}
+#tableDetail,#tableAQL{border-collapse:collapse!important;width:100%}
+#tableDetail>thead>tr>th,#tableAQL>thead>tr>th{background:#eeecfa;color:#403b7d;border:1px solid #aab0c4!important;padding:6px!important;font-weight:bold}
+#tableDetail>tbody>tr>td,#tableAQL>tbody>tr>td{border:1px solid #b7bdcd!important;padding:6px!important;color:#29344b}
+@page{margin:12mm}
+</style>
 </head>
 
 <body>

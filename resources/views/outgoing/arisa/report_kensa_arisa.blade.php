@@ -1,10 +1,11 @@
 @extends('layouts.master')
-@section('stylesheets')
+@section('styles')
 <link href="{{ url("css/jquery.gritter.css") }}" rel="stylesheet">
 <!-- <link href="{{ url("css/bootstrap.css") }}" rel="stylesheet"> -->
 <link href="{{ url("css/dataTables.bootstrap4.min.css") }}" rel="stylesheet">
 <link rel="stylesheet" href="{{ url("css/buttons.dataTables.min.css")}}">
 <style type="text/css">
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     thead>tr>th{
         text-align:center;
         overflow:hidden;
@@ -65,19 +66,101 @@
     .loading{
         display: none;
     }
+
+/* VFI unified modern theme: scoped to this view, preserving operational IDs */
+body{background:#f1f3f9!important}
+#vfi-modern{font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#29344b;padding:12px 18px 26px;min-height:85vh}
+#vfi-modern *{box-sizing:border-box}
+#vfi-modern .vfi-hero{background:linear-gradient(115deg,#302d55,#4d478f 65%,#6961b4);border-radius:16px;padding:20px 25px;margin-bottom:16px;box-shadow:0 8px 25px rgba(48,45,85,.16);color:#fff}
+#vfi-modern .vfi-hero h2{font-size:24px!important;color:white!important;font-weight:800!important;margin:6px 0}
+#vfi-modern .vfi-hero small{font-size:11px;color:#e7e3ff;font-weight:800;letter-spacing:1.1px}
+#vfi-modern .vfi-hero p{font-size:12px;color:#e2e0f7;margin:0}
+#vfi-modern .row{margin-left:-6px;margin-right:-6px}
+#vfi-modern [class*="col-"]{padding-left:6px!important;padding-right:6px!important}
+#vfi-modern .card,#vfi-modern .vfi-panel{background:#fff;border:1px solid #e5e9f4;border-radius:14px;box-shadow:0 3px 15px rgba(39,42,80,.07);margin-bottom:14px;overflow:visible}
+#vfi-modern .card-body{padding:14px!important}
+#vfi-modern .vfi-panel{padding:14px}
+#vfi-modern h4{font-weight:800;color:#403b7d}
+#vfi-modern .form-control,#vfi-modern input:not([type=radio]):not([type=checkbox]):not([type=hidden]),#vfi-modern select,#vfi-modern textarea{border:1px solid #dce2ef;border-radius:8px;background:#fbfcff;color:#26334b;min-height:38px;max-width:100%}
+#vfi-modern .form-control:focus,#vfi-modern input:focus{border-color:#6c63b6;box-shadow:0 0 0 3px rgba(108,99,182,.13);outline:0}
+#vfi-modern label{color:#555f7a;font-weight:700}
+#vfi-modern .btn{border-radius:8px;font-weight:700;box-shadow:none;padding:8px 13px}
+#vfi-modern .btn-primary,#vfi-modern .btn-success{background:#6059a6;border-color:#6059a6;color:white}
+#vfi-modern .btn-primary:hover,#vfi-modern .btn-success:hover{background:#494286;border-color:#494286}
+#vfi-modern .btn-danger{background:#dc5360;border-color:#dc5360;color:#fff}
+#vfi-modern .btn-warning{background:#f4bb50;border-color:#f4bb50;color:#352e4b}
+#vfi-modern .table{font-size:12px!important;color:#35415b;border-collapse:separate;border-spacing:0;width:100%!important}
+#vfi-modern .table thead th,#vfi-modern .table thead th[style]{background:#f0eefb!important;color:#403b7d!important;border:0!important;border-bottom:2px solid #dcd8f3!important;padding:10px 9px!important;vertical-align:middle!important;font-size:11px!important;font-weight:800!important;white-space:nowrap}
+#vfi-modern .table tbody td{padding:9px 8px!important;border-bottom:1px solid #e9edf5!important;vertical-align:middle;color:#344159}
+#vfi-modern .table tbody tr:nth-child(odd){background:#f8f9fd}
+#vfi-modern .table tbody tr:hover{background:#f0eefb}
+#vfi-modern .table-responsive{border:1px solid #e9edf5;border-radius:10px;overflow-x:auto}
+#vfi-modern .dataTables_wrapper{width:100%;overflow:visible!important}
+#vfi-modern .dataTables_wrapper .dt-buttons{margin:0 0 10px}
+#vfi-modern .dataTables_wrapper .dataTables_filter{margin:0 0 10px;color:#56627b}
+#vfi-modern .dataTables_wrapper .dataTables_filter input{border:1px solid #dce2ef;border-radius:8px;padding:6px 10px;background:#fafbff}
+#vfi-modern .dt-button-collection{z-index:31000!important}
+#vfi-modern .dataTables_paginate .paginate_button.current{background:#6059a6!important;color:#fff!important}
+#vfi-modern .select2-container{max-width:100%;width:100%!important}
+#vfi-modern .select2-selection{border:1px solid #dce2ef!important;border-radius:8px!important;min-height:38px!important;background:#fafbff!important}
+#vfi-modern #container,#vfi-modern #container1,#vfi-modern #container2{background:white;border:1px solid #e8eaf3;border-radius:13px;padding:8px;min-height:390px;max-height:650px}
+#vfi-modern #ngList2{height:auto;max-height:65vh;overflow:auto;background:#fff;border:1px solid #e9edf5;border-radius:12px}
+#vfi-modern #ngTemp{background:white;border-radius:10px}
+#vfi-modern .gambar{border:1px solid #e4e8f3!important;background:#fff!important;border-radius:13px!important;box-shadow:0 3px 12px #252a4614;margin:8px!important;overflow:hidden}
+#vfi-modern #loading{background:rgba(35,33,72,.42)!important;opacity:1!important;backdrop-filter:blur(2px);z-index:30001}
+#vfi-modern #loading p{left:50%!important;top:48%!important;transform:translate(-50%,-50%);background:#fff;border-radius:14px;padding:20px 25px;box-shadow:0 12px 35px #18173330;color:#403b7d!important;white-space:nowrap}
+#vfi-modern #loading p span{font-size:18px!important;color:#403b7d!important;font-weight:800}
+#vfi-modern .input-group-addon{background:#6059a6!important;border-color:#6059a6!important;color:#fff!important;border-radius:8px 0 0 8px}
+#vfi-modern input[type=number]{font-size:clamp(15px,1.4vw,22px)!important}
+#vfi-modern .page-wrapper{padding-top:0}
+/* Modal may be portaled outside content: style by dedicated class */
+.vfi-modern-modal .modal-dialog{width:min(96vw,1140px)!important;max-width:1140px!important;margin:25px auto!important}
+.vfi-modern-modal .modal-content{border:0;border-radius:15px;box-shadow:0 18px 55px #22204440;overflow:visible}
+.vfi-modern-modal .modal-header{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(110deg,#302d55,#625baa)!important;color:white;border-radius:14px 14px 0 0;padding:15px 20px;min-height:54px}
+.vfi-modern-modal .modal-header .modal-title{color:white!important;font-weight:800!important;font-size:17px!important}
+.vfi-modern-modal .modal-body{padding:18px!important;color:#35415b}
+.vfi-modern-modal .modal-footer{padding:12px 18px;border-top:1px solid #edf0f6}
+.vfi-modern-modal .modal-footer .btn{border-radius:8px;padding:8px 16px}
+.vfi-modern-modal .table-responsive{border:1px solid #e9edf5;border-radius:10px;overflow-x:auto}
+.vfi-modern-modal table thead th,.vfi-modern-modal table thead th[style]{background:#f0eefb!important;color:#403b7d!important;border-bottom:2px solid #dcd8f3!important;padding:11px 9px!important;white-space:nowrap;font-weight:800!important}
+.vfi-modern-modal table tbody td{padding:9px!important;border-bottom:1px solid #e9edf5!important;color:#35415b}
+.vfi-modern-modal .dataTables_wrapper{overflow:visible!important}
+.vfi-modern-modal .dt-button-collection{z-index:31000!important}
+.vfi-modern-modal .vfi-x{border:0;background:rgba(255,255,255,.18);color:white;font-size:24px;line-height:1;border-radius:7px;cursor:pointer;padding:4px 9px}
+.vfi-modern-modal .vfi-x:hover{background:rgba(255,255,255,.32)}
+.datepicker-dropdown{z-index:31005!important;background:#fff!important;color:#344159!important}
+.datepicker table thead th{background:#fff!important;color:#403b7d!important}
+@media(max-width:800px){#vfi-modern{padding:9px}#vfi-modern .vfi-hero{padding:17px}#vfi-modern .vfi-hero h2{font-size:20px!important}#vfi-modern .row>[class*="col-"]{margin-bottom:8px}#vfi-modern #container,#vfi-modern #container1,#vfi-modern #container2{height:390px!important}}
+
+
+/* Consistent ARISA DataTables header: override legacy inline blue and global white text */
+#vfi-modern #tableKensa thead tr th,
+#vfi-modern #tableKensa thead tr th[style],
+#vfi-modern #tableKensa.dataTable thead th {
+ background:#eeeafa!important;color:#403b7d!important;
+ border:0!important;border-bottom:2px solid #d7d1f0!important;
+ padding:12px 10px!important;font-size:12px!important;font-weight:800!important;
+ text-align:center!important;vertical-align:middle!important;white-space:nowrap;
+}
+#vfi-modern #tableKensa thead tr th:hover{background:#e4def7!important;color:#302c68!important}
+#vfi-modern #tableKensa thead .sorting:before,
+#vfi-modern #tableKensa thead .sorting:after,
+#vfi-modern #tableKensa thead .sorting_asc:before,
+#vfi-modern #tableKensa thead .sorting_asc:after,
+#vfi-modern #tableKensa thead .sorting_desc:before,
+#vfi-modern #tableKensa thead .sorting_desc:after{color:#605ca8!important;opacity:.65!important}
+#vfi-modern #tableKensa tbody td{border-bottom:1px solid #e9edf5!important;padding:9px 10px!important}
+#vfi-modern #tableKensa_wrapper .dt-buttons{margin-bottom:12px}
+#vfi-modern #tableKensa_wrapper .dataTables_filter{margin-bottom:12px}
+#vfi-modern #tableKensa_wrapper .dt-button-collection{z-index:31000!important}
 </style>
 @stop
 @section('header')
-    <div class="page-breadcrumb" style="padding: 7px">
-        <div class="row align-items-center">
-            <div class="col-md-6 col-8 align-self-center">
-                <h3 class="page-title mb-0 p-0">{{$title}}<span class="text-purple"> {{$title_jp}}</span></h3>
-            </div>
-        </div>
-    </div>
 @endsection
 
 @section('content')
+<div id="vfi-modern"><div class="vfi-hero"><small>VFI / QUALITY MANAGEMENT</small><h2>Kensa Report - ARISA</h2><p>Inspection dashboard and operational details</p></div>
+
 <meta name="csrf-token" content="{{ csrf_token() }}">
     <div class="container-fluid" style="padding: 7px;min-height: 100vh">
         <div id="loading" style="margin: 0px; padding: 0px; position: fixed; right: 0px; top: 0px; width: 100%; height: 100%; background-color: rgb(0,191,255); z-index: 30001; opacity: 0.8;">
@@ -137,19 +220,19 @@
                             <table class="table user-table no-wrap" id="tableKensa">
                                 <thead>
                                     <tr>
-                                        <th style="background-color: #3f50b5;color: white !important">SN</th>
-                                        <th style="background-color: #3f50b5;color: white !important">Date</th>
-                                        <th style="background-color: #3f50b5;color: white !important">Material</th>
-                                        <th style="background-color: #3f50b5;color: white !important">Inspector</th>
-                                        <th style="background-color: #3f50b5;color: white !important">Prod. Result</th>
-                                        <th style="background-color: #3f50b5;color: white !important">OK</th>
-                                        <th style="background-color: #3f50b5;color: white !important">NG</th>
-                                        <th style="background-color: #3f50b5;color: white !important">NG Ratio (%)</th>
-                                        <th style="background-color: #3f50b5;color: white !important">NG Name</th>
-                                        <th style="background-color: #3f50b5;color: white !important">NG Qty</th>
-                                        <th style="background-color: #3f50b5;color: white !important">QC Final Check</th>
-                                        <th style="background-color: #3f50b5;color: white !important;">Lot Status</th>
-                                        <th style="background-color: #3f50b5;color: white !important;">Recheck Status</th>
+                                        <th style="background-color: #3f50b5 !important;color: white !important">SN</th>
+                                        <th style="background-color: #3f50b5 !important;color: white !important">Date</th>
+                                        <th style="background-color: #3f50b5 !important;color: white !important">Material</th>
+                                        <th style="background-color: #3f50b5 !important;color: white !important">Inspector</th>
+                                        <th style="background-color: #3f50b5 !important;color: white !important">Prod. Result</th>
+                                        <th style="background-color: #3f50b5 !important;color: white !important">OK</th>
+                                        <th style="background-color: #3f50b5 !important;color: white !important">NG</th>
+                                        <th style="background-color: #3f50b5 !important;color: white !important">NG Ratio (%)</th>
+                                        <th style="background-color: #3f50b5 !important;color: white !important">NG Name</th>
+                                        <th style="background-color: #3f50b5 !important;color: white !important">NG Qty</th>
+                                        <th style="background-color: #3f50b5 !important;color: white !important">QC Final Check</th>
+                                        <th style="background-color: #3f50b5 !important;color: white !important;">Lot Status</th>
+                                        <th style="background-color: #3f50b5 !important;color: white !important;">Recheck Status</th>
                                     </tr>
                                 </thead>
                                 <tbody id="bodyTableKensa">
@@ -162,6 +245,8 @@
             </div>
         </div>
     </div>
+
+</div>
 @stop
 @section('scripts')
 <!-- <script src="{{ url("js/jquery-3.5.1.js") }}"></script> -->
@@ -179,6 +264,7 @@
 
 <script type="text/javascript">
     jQuery(document).ready(function() {
+        $('body').addClass('sidebar-collapse');
         $('.select2').select2();
         fetchData();
         $('.datepicker').datepicker({
@@ -204,8 +290,8 @@
         }
         $.get('{{ url("fetch/kensa/arisa/report") }}', data, function(result, status, xhr){
             if(result.status){
-                $('#tableKensa').DataTable().clear();
-                $('#tableKensa').DataTable().destroy();
+                if($.fn.DataTable && $.fn.DataTable.isDataTable('#tableKensa')){$('#tableKensa').DataTable().clear();
+                $('#tableKensa').DataTable().destroy();}
                 $("#bodyTableKensa").html('');
                 var bodyTable = '';
                 for (var i = 0; i < result.outgoing.length; i++) {

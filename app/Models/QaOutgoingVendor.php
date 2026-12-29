@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -30,5 +30,6 @@ class QaOutgoingVendor extends Model
 		'lot_status',
 		'recheck_status',
 		'created_by',
+		'remark'
 	];
 }

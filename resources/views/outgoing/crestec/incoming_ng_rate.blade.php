@@ -1,5 +1,5 @@
-@extends('layouts.display')
-@section('stylesheets')
+@extends('layouts.master')
+@section('styles')
 <link href="<?php echo e(url("css/jquery.numpad.css")); ?>" rel="stylesheet">
 <link href="{{ url("css/jquery.gritter.css") }}" rel="stylesheet">
 <link href="{{ url("css/dataTables.bootstrap4.min.css") }}" rel="stylesheet">
@@ -92,11 +92,104 @@
 	.page-wrapper{
 		padding-top: 0px;
 	}
+
+/* CRESTEC VFI modern UI, scoped to page and modal; keep original field IDs. */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+body{background:#f2f4fa!important}
+.content-wrapper{background:#f2f4fa!important;color:#29344b!important;font-weight:400!important}
+#vfi-modern{font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#2b3650;padding:14px 18px 28px;min-height:85vh}
+#vfi-modern *{box-sizing:border-box}
+#vfi-modern .vfi-hero{background:linear-gradient(112deg,#302d55,#4e478f 64%,#6861b3);border-radius:16px;padding:20px 24px;margin:0 0 16px;color:#fff;box-shadow:0 9px 26px rgba(48,45,85,.16)}
+#vfi-modern .vfi-hero small{font-size:11px;color:#e7e3ff;font-weight:800;letter-spacing:1.1px}
+#vfi-modern .vfi-hero h2{font-size:24px!important;color:#fff!important;font-weight:800!important;margin:5px 0!important}
+#vfi-modern .vfi-hero p{font-size:12px;color:#e7e3ff;margin:0}
+#vfi-modern .container-fluid{padding:0!important;min-height:0!important}
+#vfi-modern .row{margin-left:-6px!important;margin-right:-6px!important}
+#vfi-modern .row>[class*="col-"]{padding-left:6px!important;padding-right:6px!important}
+#vfi-modern .card,#vfi-modern .vfi-panel{background:#fff!important;border:1px solid #e5e9f4!important;border-radius:14px!important;box-shadow:0 4px 18px rgba(39,42,80,.07)!important;margin-bottom:14px!important;overflow:visible!important}
+#vfi-modern .card-body{padding:14px!important}
+#vfi-modern .vfi-panel{padding:14px!important}
+#vfi-modern .vfi-panel-heading{font-size:13px;font-weight:800;color:#403b7d;background:#f8f9fd;border-bottom:1px solid #e7eaf4;margin:-14px -14px 14px;padding:12px 15px;border-radius:14px 14px 0 0}
+#vfi-modern .vfi-panel-heading:before{content:'';display:inline-block;width:9px;height:9px;background:#625bad;border-radius:50%;margin-right:9px}
+#vfi-modern h3,#vfi-modern h4{color:#403b7d!important;font-weight:800!important}
+#vfi-modern label{color:#586582!important;font-size:12px;font-weight:700}
+#vfi-modern input:not([type=radio]):not([type=checkbox]):not([type=hidden]),#vfi-modern select,#vfi-modern textarea,#vfi-modern .form-control{border:1px solid #dce2ef!important;border-radius:8px!important;background:#fafbff;color:#273650!important;min-height:36px;max-width:100%}
+#vfi-modern input:focus,#vfi-modern .form-control:focus{border-color:#7169bd!important;box-shadow:0 0 0 3px rgba(98,91,173,.12)!important;outline:0}
+#vfi-modern input[readonly]{background:#f0effa!important}
+#vfi-modern .select2-container{width:100%!important;max-width:100%}
+#vfi-modern .select2-selection{border:1px solid #dce2ef!important;border-radius:8px!important;min-height:37px!important;background:#fafbff!important}
+#vfi-modern .input-group-addon{background:#625bad!important;color:#fff!important;border-color:#625bad!important;padding:9px 12px!important}
+#vfi-modern .btn{border-radius:8px!important;font-weight:700!important;padding:8px 13px!important;box-shadow:none!important}
+#vfi-modern .btn-primary,#vfi-modern .btn-success{background:#625bad!important;border-color:#625bad!important;color:#fff!important}
+#vfi-modern .btn-primary:hover,#vfi-modern .btn-success:hover{background:#4e478f!important;border-color:#4e478f!important}
+#vfi-modern .btn-danger{background:#df5966!important;border-color:#df5966!important;color:#fff!important}
+#vfi-modern .btn-warning{background:#f3bb50!important;border-color:#f3bb50!important;color:#362f4c!important}
+#vfi-modern table.table{width:100%!important;color:#344159!important;font-size:12px!important;border:0!important;border-collapse:separate!important;border-spacing:0!important}
+#vfi-modern table.table thead th,#vfi-modern table.table thead th[style],#vfi-modern table.table thead td{background:#f0eefb!important;color:#403b7d!important;border:0!important;border-bottom:2px solid #dcd8f3!important;padding:10px 9px!important;vertical-align:middle!important;font-size:11px!important;font-weight:800!important;white-space:nowrap;text-align:center!important}
+#vfi-modern table.table tbody td,#vfi-modern table.table tbody td[style]{border:0!important;border-bottom:1px solid #e9edf5!important;padding:9px 8px!important;vertical-align:middle!important;color:#344159!important;font-size:12px!important}
+#vfi-modern table.table tbody tr:nth-child(odd){background:#f8f9fd}
+#vfi-modern table.table tbody tr:hover{background:#f0eefb}
+#vfi-modern .dataTables_wrapper{width:100%;overflow:visible!important;color:#485772!important}
+#vfi-modern .dataTables_wrapper .dt-buttons{float:left;margin:0 0 12px;overflow:visible!important}
+#vfi-modern .dataTables_wrapper .dataTables_filter{float:right;margin:0 0 12px;color:#485772!important}
+#vfi-modern .dataTables_wrapper .dataTables_filter input{background:#fafbff!important;border:1px solid #dce2ef!important;border-radius:8px!important;padding:7px 10px!important}
+#vfi-modern .dataTables_wrapper .dataTables_info,#vfi-modern .dataTables_wrapper .dataTables_length{color:#56627b!important}
+#vfi-modern .dataTables_wrapper .dt-button{border:1px solid #dce2ef!important;background:#fff!important;color:#344159!important;border-radius:7px!important;padding:7px 12px!important;margin-right:5px!important;font-weight:700!important}
+#vfi-modern .dataTables_wrapper .buttons-copy{background:#625bad!important;color:#fff!important}
+#vfi-modern .dataTables_wrapper .buttons-print{background:#f3bb50!important;color:#352e4b!important}
+.dt-button-collection{z-index:31000!important;background:#fff!important;box-shadow:0 12px 30px rgba(30,29,63,.2)!important}
+#vfi-modern .dataTables_paginate .paginate_button.current{background:#625bad!important;color:#fff!important}
+#vfi-modern #loading{background:rgba(35,33,72,.4)!important;opacity:1!important;backdrop-filter:blur(2px);z-index:30001}
+#vfi-modern #loading p{left:50%!important;top:48%!important;transform:translate(-50%,-50%);background:#fff;border-radius:14px;padding:20px 25px;color:#403b7d!important;box-shadow:0 12px 35px #18173330;white-space:nowrap}
+#vfi-modern #loading p span{font-size:18px!important;color:#403b7d!important;font-weight:800}
+#vfi-modern #container,#vfi-modern #container1,#vfi-modern #container2{background:#fff!important;border:1px solid #e5e9f4!important;border-radius:14px!important;box-shadow:0 5px 20px #252a4612;padding:9px!important;max-height:none!important}
+#vfi-modern #ngList,#vfi-modern #ngList2{height:auto!important;max-height:57vh;overflow:auto!important;border:1px solid #e5e9f4;border-radius:11px;background:#fff}
+#vfi-modern #tableNgList thead th{font-size:12px!important}
+#vfi-modern #tableNgList td[id="minus"],#vfi-modern #tableNgList td[id="plus"]{font-size:22px!important;font-weight:800!important;cursor:pointer!important;background:#efedfb!important;color:#514a96!important;text-align:center!important}
+#vfi-modern #tableNgList td[id="minus"]{background:#fff0f0!important;color:#c74350!important}
+#vfi-modern #tableNgList input[id^="count_"]{font-size:19px!important;max-width:105px;margin:auto;text-align:center!important;min-height:38px!important}
+#vfi-modern #btn_cancel,#vfi-modern #btn_confirm{font-size:17px!important;min-height:48px!important}
+#vfi-modern .containers{font-size:13px!important;font-weight:700;min-height:28px;margin-bottom:5px}
+#vfi-modern .containers .checkmark{width:20px;height:20px}
+#vfi-modern .containers .checkmark:after{top:6px;left:6px}
+#vfi-modern .containers input:checked[value="OK"]~.checkmark{background:#22a47a!important}
+#vfi-modern .containers input:checked[value="NG"]~.checkmark{background:#df5966!important}
+.datepicker-dropdown{z-index:31005!important;background:#fff!important;color:#344159!important}
+.datepicker table thead th{background:#fff!important;color:#403b7d!important}
+/* All Bootstrap modals are portaled to body to prevent backdrop stacking conflicts. */
+body>.modal-backdrop{z-index:1040!important}
+body>.modal{z-index:1060!important}
+body>.modal .modal-dialog{position:relative;z-index:1061!important;width:calc(100% - 28px);max-width:1180px;margin:28px auto}
+body>.modal .modal-content{position:relative;z-index:1062!important;opacity:1!important;background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:0 20px 60px rgba(27,28,63,.24)!important;overflow:visible!important}
+body>.modal .modal-header{display:flex!important;align-items:center!important;justify-content:space-between!important;background:linear-gradient(110deg,#302d55,#625baa)!important;color:#fff!important;border:0!important;border-radius:16px 16px 0 0!important;padding:15px 20px!important;min-height:55px}
+body>.modal .modal-header .modal-title,body>.modal .modal-header span{color:#fff!important;font-size:17px!important;font-weight:800!important}
+body>.modal .modal-body{background:#fff!important;color:#344159!important;padding:18px!important;overflow:visible!important}
+body>.modal .modal-footer{background:#fafbff!important;border-top:1px solid #e9edf5!important;border-radius:0 0 16px 16px!important;padding:12px 18px!important}
+body>.modal .modal-footer .btn{border-radius:8px!important;padding:9px 17px!important}
+body>.modal .vfi-x{border:0;background:#ffffff25;color:#fff;font-size:24px;line-height:1;border-radius:8px;cursor:pointer;padding:4px 10px}
+body>.modal #judul_detail{font-size:17px!important;color:#403b7d!important;font-weight:800!important;text-align:left!important;margin:0 0 14px!important}
+body>.modal #bodyDetail{float:none!important;width:100%!important;padding:0!important}
+body>.modal table{font-size:12px!important;width:100%!important;border-collapse:separate!important;border-spacing:0!important}
+body>.modal table thead th,body>.modal table thead th[style]{background:#f0eefb!important;color:#403b7d!important;border:0!important;border-bottom:2px solid #dcd8f3!important;padding:11px 9px!important;font-size:11px!important;font-weight:800!important;white-space:nowrap}
+body>.modal table tbody td,body>.modal table tbody td[style]{border:0!important;border-bottom:1px solid #e9edf5!important;padding:9px!important;color:#344159!important}
+body>.modal table tbody tr:nth-child(odd){background:#f8f9fd}
+body>.modal .dataTables_wrapper{overflow:visible!important;color:#485772!important}
+body>.modal .dataTables_wrapper .dt-buttons{float:left;margin-bottom:12px}
+body>.modal .dataTables_wrapper .dataTables_filter{float:right;margin-bottom:12px;color:#485772!important}
+body>.modal .dataTables_wrapper .dataTables_filter input{border:1px solid #dce2ef!important;border-radius:8px!important;background:#fafbff!important;padding:7px 10px!important}
+body>.modal #tableDetailTotal{border-spacing:0 7px!important}
+body>.modal #tableDetailTotal td{background:#f0eefb!important;color:#403b7d!important;border:0!important;padding:12px!important;font-weight:800!important}
+body>.modal #tableDetailTotal tr:first-child td{background:#fff0ef!important;color:#b42337!important}
+body>.modal #tableDetailTotal tr:last-child td{background:#fff6dc!important;color:#995e0b!important}
+body>.modal-backdrop.show,body>.modal-backdrop.in{opacity:.45!important}
+@media(max-width:767px){#vfi-modern{padding:9px}#vfi-modern .vfi-hero{padding:17px}#vfi-modern .vfi-hero h2{font-size:20px!important}body>.modal .modal-dialog{width:calc(100% - 14px)!important;margin:9px auto!important}body>.modal .dataTables_wrapper .dt-buttons,body>.modal .dataTables_wrapper .dataTables_filter{float:none!important;text-align:left!important}}
 </style>
 @stop
 @section('header')
 @endsection
 @section('content')
+<div id="vfi-modern"><div class="vfi-hero"><small>VFI / QUALITY MANAGEMENT</small><h2>Incoming NG Rate - CRESTEC</h2><p>Inspection dashboard and operational details</p></div>
+
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <div class="container-fluid" style="padding-top: 10px;padding-left: 10px;padding-right: 10px">
 	<div id="loading" style="margin: 0px; padding: 0px; position: fixed; right: 0px; top: 0px; width: 100%; height: 100%; background-color: rgb(0,191,255); z-index: 30001; opacity: 0.8;">
@@ -146,23 +239,23 @@
 	</div>
 </div>
 
-<div class="modal fade" id="modalDetail">
+<div class="modal fade vfi-modern-modal" id="modalDetail">
 	<div class="modal-dialog modal-xl" style="width: 1140px">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h4 class="modal-title" id="modalDetailTitle"></h4>
-				<div class="modal-body table-responsive no-padding" style="min-height: 100px">
+				<h4 class="modal-title" id="modalDetailTitle">Detail Inspeksi</h4><button type="button" class="vfi-x" data-crestec-close="1" aria-label="Close">&times;</button></div>
+<div class="modal-body table-responsive no-padding" style="min-height: 100px">
 					<center><h3 style="font-weight: bold;color:black ;font-size: 20px" id="judul_detail"></h3></center>
 					<div class="col-md-12" id="bodyDetail">
 			          <table class="table user-table no-wrap table-striped" style="font-size:15px" id="tableDetail">
-			          	<thead style="background-color: #3f50b5;color: white !important">
+			          	<thead style="">
 			          		<tr><!-- 
-			          			<th style="background-color: #3f50b5;color: white !important">Serial Number</th> -->
-			          			<th style="background-color: #3f50b5;color: white !important;width: 2%;">Material</th>
-			          			<th style="background-color: #3f50b5;color: white !important;width: 1%;">Qty Check</th>
-			          			<th style="background-color: #3f50b5;color: white !important;width: 1%;">Qty OK</th>
-			          			<th style="background-color: #3f50b5;color: white !important;width: 1%;">NG Name</th>
-			          			<th style="background-color: #3f50b5;color: white !important;width: 2%;">Qty NG</th>
+			          			<th style="">Serial Number</th> -->
+			          			<th style="width: 2%;">Material</th>
+			          			<th style="width: 1%;">Qty Check</th>
+			          			<th style="width: 1%;">Qty OK</th>
+			          			<th style="width: 1%;">NG Name</th>
+			          			<th style="width: 2%;">Qty NG</th>
 			          		</tr>
 			          	</thead>
 			          	<tbody id="bodyTableDetail">
@@ -174,19 +267,20 @@
 			          </table>
 			        </div>
 				</div>
-			</div>
 			<div class="modal-footer">
-	          <button type="button" class="btn btn-danger pull-right" onclick="$('#modalDetail').modal('hide')"><i class="fa fa-close"></i> Close</button>
+	          <button type="button" class="btn btn-danger pull-right" data-crestec-close="1"><i class="fa fa-close"></i> Close</button>
 	        </div>
 		</div>
 	</div>
+</div>
+
 </div>
 @endsection
 @section('scripts')
 <script src="<?php echo e(url("js/jquery.numpad.js")); ?>"></script>
 <script src="{{ url("js/jquery.gritter.min.js") }}"></script>
-<script src="https://code.highcharts.com/highcharts.js"></script>
-<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+<script src="{{ url("js/highcharts/highcharts.js") }}"></script>
+<script src="{{ url("js/highcharts/modules/accessibility.js") }}"></script>
 <script src="{{ url("js/jquery.dataTables.min.js") }}"></script>
 <script src="{{ url("js/dataTables.bootstrap4.min.js") }}"></script>
 <script src="{{ url("js/jquery.flot.min.js") }}"></script>
@@ -198,6 +292,26 @@
 <script src="{{ url("js/buttons.print.min.js")}}"></script>
 
 
+<script>
+$(function(){
+ $('body').addClass('sidebar-collapse');
+ $('.modal').each(function(){ if(this.parentElement !== document.body){ $(this).appendTo(document.body); } });
+});
+
+if (window.Highcharts) {
+ Highcharts.setOptions({
+  colors:['#6257B5','#22A47A','#E85D75','#F2B84B','#518DCC'],
+  chart:{backgroundColor:'#fff',plotBackgroundColor:'#fff',style:{fontFamily:'Plus Jakarta Sans, Arial, sans-serif'},spacing:[22,22,22,22]},
+  title:{style:{color:'#302E60',fontSize:'18px',fontWeight:'700'}},subtitle:{style:{color:'#7A849B',fontSize:'12px'}},
+  xAxis:{lineColor:'#E4E7F1',gridLineColor:'#F0F2F7',labels:{style:{color:'#65718A',fontSize:'11px'}}},
+  yAxis:{gridLineColor:'#EEF0F7',labels:{style:{color:'#65718A',fontSize:'11px'}},title:{style:{color:'#65718A'}}},
+  legend:{itemStyle:{color:'#414B67',fontWeight:'600',fontSize:'12px'}},
+  tooltip:{backgroundColor:'#fff',borderColor:'#E2E6F1',borderRadius:10,shadow:true,style:{color:'#293650'}},
+  plotOptions:{series:{borderWidth:0,dataLabels:{style:{color:'#3C4562',textOutline:'none',fontSize:'11px'}}},column:{borderRadius:5,groupPadding:.16,pointPadding:.09},bar:{borderRadius:5,groupPadding:.16,pointPadding:.09},spline:{lineWidth:3,marker:{enabled:true,radius:4,lineColor:'#fff',lineWidth:2}}},
+  credits:{enabled:false}
+ });
+}
+</script>
 <script>
 	$.ajaxSetup({
 		headers: {
@@ -295,26 +409,26 @@
 					        labels: {
 					            format: '{value}',
 					            style: {
-					                color: '#fff'
+					                color: '#65718A'
 					            }
 					        },
 					        title: {
 					            text: 'Qty',
 					            style: {
-					                color: '#fff'
+					                color: '#65718A'
 					            }
 					        }
 					    }, { 
 					        title: {
 					            text: 'NG Rate',
 					            style: {
-					                color: '#fff'
+					                color: '#65718A'
 					            }
 					        },
 					        labels: {
 					            format: '{value}%',
 					            style: {
-					                color: '#fff'
+					                color: '#65718A'
 					            }
 					        },
 					        opposite: true
@@ -346,8 +460,8 @@
 									}
 								},
 								animation: false,
-								pointPadding: 0.93,
-								groupPadding: 0.93,
+								pointPadding: 0.09,
+								groupPadding: 0.16,
 								cursor: 'pointer',
 							},
 							spline:{
@@ -367,10 +481,10 @@
 									}
 								},
 								animation: false,
-								pointPadding: 0.93,
-								groupPadding: 0.93,
+								pointPadding: 0.09,
+								groupPadding: 0.16,
 								cursor: 'pointer',
-								borderColor: 'black',
+								borderColor: 'transparent',
 							},
 						},
 					    series: [
@@ -378,19 +492,19 @@
 					        name: 'NG',
 					        type: 'column',
 					        data: ng,
-					        color: '#802626'
+					        color: '#E85D75'
 
 					    },{
 					        name: 'Total Check',
 					        type: 'column',
 					        data: checkes,
-					        color: '#268044'
+					        color: '#22A47A'
 
 					    }, {
 					        name: 'NG Rate',
 					        type: 'spline',
 					        data: persen,
-					        color: '#ed151d',
+					        color: '#6257B5',
 					        yAxis: 1,
 					        tooltip: {
 					            valueSuffix: '%'
@@ -415,8 +529,7 @@
 			if(xhr.status == 200){
 				if(result.status){
 					$('#judul_detail').html("Detail NG Rate Production Check on "+categories);
-					$('#tableDetail').DataTable().clear();
-                	$('#tableDetail').DataTable().destroy();
+					if ($.fn.DataTable && $.fn.DataTable.isDataTable('#tableDetail')) { $('#tableDetail').DataTable().clear().destroy(); }
 					$('#bodyTableDetail').html("");
 					$('#tableDetailTotal').html("");
 					var bodyDetail = "";
@@ -467,7 +580,7 @@
 					// bodyDetailTotal += '</tr>';
 					// bodyDetailTotal += '<tr style="border-bottom:3px solid black;border-top:3px solid black;background-color:#cddc39;color:black;font-size:15px">';
 					// bodyDetailTotal += '<td colspan="5" style="color:black;text-align:right;padding:5px">NG RATE</td>';
-					// bodyDetailTotal += '<td colspan="2" style="color:black;border-left:3px solid black;text-align:left;padding:5px">'+((total_ng / total_check) * 100).toFixed(2)+' %</td>';
+					// bodyDetailTotal += '<td colspan="2" style="color:black;border-left:3px solid black;text-align:left;padding:5px">'+(total_check > 0 ? ((total_ng / total_check) * 100).toFixed(2) : '0.00')+' %</td>';
 					// bodyDetailTotal += '</tr>';
 
 					$('#bodyTableDetail').append(bodyDetail);
@@ -519,9 +632,9 @@
 	                    'ordering': true,
 	                    'order': [],
 	                    'info': true,
-	                    'autoWidth': true,
+	                    'autoWidth': false,
 	                    "sPaginationType": "full_numbers",
-	                    "bJQueryUI": true,
+	                    "bJQueryUI": false,
 	                    "bAutoWidth": false,
 	                    "processing": true
 	                });
@@ -591,212 +704,47 @@
 		return year + "-" + month + "-" + day + " " + h + ":" + m + ":" + s;
 	}
 
-	Highcharts.createElement('link', {
-		href: '{{ url("fonts/UnicaOne.css")}}',
-		rel: 'stylesheet',
-		type: 'text/css'
-	}, null, document.getElementsByTagName('head')[0]);
-
-	Highcharts.theme = {
-		colors: ['#90ee7e', '#2b908f', '#eeaaee', '#ec407a', '#7798BF', '#f45b5b',
-		'#ff9800', '#55BF3B', '#DF5353', '#7798BF', '#aaeeee'],
-		chart: {
-			backgroundColor: {
-				linearGradient: { x1: 0, y1: 0, x2: 1, y2: 1 },
-				stops: [
-				[0, '#2a2a2b'],
-				[1, '#2a2a2b']
-				]
-			},
-			style: {
-				fontFamily: 'sans-serif'
-			},
-			plotBorderColor: '#606063'
-		},
-		title: {
-			style: {
-				color: '#E0E0E3',
-				textTransform: 'uppercase',
-				fontSize: '20px'
-			}
-		},
-		subtitle: {
-			style: {
-				color: '#E0E0E3',
-				textTransform: 'uppercase'
-			}
-		},
-		xAxis: {
-			gridLineColor: '#707073',
-			labels: {
-				style: {
-					color: '#E0E0E3'
-				}
-			},
-			lineColor: '#707073',
-			minorGridLineColor: '#505053',
-			tickColor: '#707073',
-			title: {
-				style: {
-					color: '#A0A0A3'
-
-				}
-			}
-		},
-		yAxis: {
-			gridLineColor: '#707073',
-			labels: {
-				style: {
-					color: '#E0E0E3'
-				}
-			},
-			lineColor: '#707073',
-			minorGridLineColor: '#505053',
-			tickColor: '#707073',
-			tickWidth: 1,
-			title: {
-				style: {
-					color: '#A0A0A3'
-				}
-			}
-		},
-		tooltip: {
-			backgroundColor: 'rgba(0, 0, 0, 0.85)',
-			style: {
-				color: '#F0F0F0'
-			}
-		},
-		plotOptions: {
-			series: {
-				dataLabels: {
-					color: 'white'
-				},
-				marker: {
-					lineColor: '#333'
-				}
-			},
-			boxplot: {
-				fillColor: '#505053'
-			},
-			candlestick: {
-				lineColor: 'white'
-			},
-			errorbar: {
-				color: 'white'
-			}
-		},
-		legend: {
-			itemStyle: {
-				color: '#E0E0E3'
-			},
-			itemHoverStyle: {
-				color: '#FFF'
-			},
-			itemHiddenStyle: {
-				color: '#606063'
-			}
-		},
-		credits: {
-			style: {
-				color: '#666'
-			}
-		},
-		labels: {
-			style: {
-				color: '#707073'
-			}
-		},
-
-		drilldown: {
-			activeAxisLabelStyle: {
-				color: '#F0F0F3'
-			},
-			activeDataLabelStyle: {
-				color: '#F0F0F3'
-			}
-		},
-
-		navigation: {
-			buttonOptions: {
-				symbolStroke: '#DDDDDD',
-				theme: {
-					fill: '#505053'
-				}
-			}
-		},
-
-		rangeSelector: {
-			buttonTheme: {
-				fill: '#505053',
-				stroke: '#000000',
-				style: {
-					color: '#CCC'
-				},
-				states: {
-					hover: {
-						fill: '#707073',
-						stroke: '#000000',
-						style: {
-							color: 'white'
-						}
-					},
-					select: {
-						fill: '#000003',
-						stroke: '#000000',
-						style: {
-							color: 'white'
-						}
-					}
-				}
-			},
-			inputBoxBorderColor: '#505053',
-			inputStyle: {
-				backgroundColor: '#333',
-				color: 'silver'
-			},
-			labelStyle: {
-				color: 'silver'
-			}
-		},
-
-		navigator: {
-			handles: {
-				backgroundColor: '#666',
-				borderColor: '#AAA'
-			},
-			outlineColor: '#CCC',
-			maskFill: 'rgba(255,255,255,0.1)',
-			series: {
-				color: '#7798BF',
-				lineColor: '#A6C7ED'
-			},
-			xAxis: {
-				gridLineColor: '#505053'
-			}
-		},
-
-		scrollbar: {
-			barBackgroundColor: '#808083',
-			barBorderColor: '#808083',
-			buttonArrowColor: '#CCC',
-			buttonBackgroundColor: '#606063',
-			buttonBorderColor: '#606063',
-			rifleColor: '#FFF',
-			trackBackgroundColor: '#404043',
-			trackBorderColor: '#404043'
-		},
-
-		legendBackgroundColor: 'rgba(0, 0, 0, 0.5)',
-		background2: '#505053',
-		dataLabelsColor: '#B0B0B3',
-		textColor: '#C0C0C0',
-		contrastTextColor: '#F0F0F3',
-		maskColor: 'rgba(255,255,255,0.3)'
-	};
-	Highcharts.setOptions(Highcharts.theme);
+	
 
 	function onlyUnique(value, index, self) {
 	  return self.indexOf(value) === index;
 	}
+</script>
+
+<script>
+/* CRESTEC modal close: supports jQuery Bootstrap and Bootstrap Modal without getInstance. */
+(function ($) {
+    function closeCrestecDetail(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $modal = $('#modalDetail');
+        if (!$modal.length) return;
+        var closed = false;
+        if ($.fn.modal && typeof $.fn.modal === 'function') {
+            try {
+                $modal.modal('hide');
+                closed = true;
+            } catch (err) { closed = false; }
+        }
+        if (!closed && window.bootstrap && typeof window.bootstrap.Modal === 'function') {
+            try {
+                var instance = null;
+                if (typeof window.bootstrap.Modal.getInstance === 'function') {
+                    instance = window.bootstrap.Modal.getInstance($modal[0]);
+                }
+                if (!instance) instance = new window.bootstrap.Modal($modal[0]);
+                instance.hide();
+                closed = true;
+            } catch (err2) { closed = false; }
+        }
+        if (!closed) {
+            $modal.removeClass('show in').hide().attr('aria-hidden', 'true');
+            $('body').removeClass('modal-open').css('padding-right', '');
+            $('.modal-backdrop').remove();
+        }
+    }
+    $(document).off('click.crestecModalClose', '#modalDetail [data-crestec-close]')
+        .on('click.crestecModalClose', '#modalDetail [data-crestec-close]', closeCrestecDetail);
+})(jQuery);
 </script>
 @endsection

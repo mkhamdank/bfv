@@ -348,10 +348,10 @@ class VFIController extends Controller
                         $outgoing_criticals = QaOutgoingVendor::where('id',$outgoing->id)->first();
                         array_push($outgoings_critical, $outgoing_criticals);
 
-                        Mail::to($mail_to)
-                        ->cc($cc,'CC')
-                        ->bcc($bcc,'BCC')
-                        ->send(new SendEmail($outgoing_criticals, 'critical_true'));
+                        // Mail::to($mail_to)
+                        // ->cc($cc,'CC')
+                        // ->bcc($bcc,'BCC')
+                        // ->send(new SendEmail($outgoing_criticals, 'critical_true'));
                     }
 
                     if (in_array($ng_name[$i], $this->non_critical_true)) {
@@ -399,10 +399,10 @@ class VFIController extends Controller
                             'outgoing_non' => $outgoings_non_critical,
                             'outgoing_critical' => $outgoings_critical, );
 
-                        Mail::to($mail_to)
-                        ->cc($cc,'CC')
-                        ->bcc($bcc,'BCC')
-                        ->send(new SendEmail($data, 'over_limit_ratio_true'));
+                        // Mail::to($mail_to)
+                        // ->cc($cc,'CC')
+                        // ->bcc($bcc,'BCC')
+                        // ->send(new SendEmail($data, 'over_limit_ratio_true'));
                     }
                 }
             }

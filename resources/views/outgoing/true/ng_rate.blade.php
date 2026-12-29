@@ -139,9 +139,9 @@
 			<div class="col-md-2" style="padding-left: 0px">
 				<div class="pull-right" id="last_update" style="margin: 0px;padding-top: 0px;padding-right: 0px;font-size: 12.5px"></div>
 			</div>
-		<div class="col-md-12" style="padding-left: 0px;padding-top: 5px">
-			<div id="container" style="width: 100%;height: 82vh;"></div>
-		</div>
+			<div class="col-md-12" style="padding-left: 0px;padding-top: 5px">
+				<div id="container" style="width: 100%;height: 82vh;"></div>
+			</div>
 	</div>
 </div>
 
@@ -225,7 +225,7 @@
 			todayHighlight: true,	
 			endDate: '<?php echo $tgl_max ?>'
 		});
-		cancelAll();
+		// cancelAll();
 
 		$('.select2').select2({
 			minimumInputLength: 3
@@ -251,9 +251,6 @@
 
 	function changeMaterial() {
 		$("#material").val($("#materialSelect").val());
-	}
-
-	function cancelAll() {
 	}
 
 	function fetchData() {

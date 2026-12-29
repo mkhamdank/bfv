@@ -1,5 +1,5 @@
-@extends('layouts.display')
-@section('stylesheets')
+@extends('layouts.master')
+@section('styles')
 <link href="<?php echo e(url("css/jquery.numpad.css")); ?>" rel="stylesheet">
 <link href="{{ url("css/jquery.gritter.css") }}" rel="stylesheet">
 <link href="{{ url("css/dataTables.bootstrap4.min.css") }}" rel="stylesheet">
@@ -91,11 +91,68 @@
 	.page-wrapper{
 		padding-top: 0px;
 	}
+	#bodyTableDetail > tr > td{
+		border:1px solid grey;
+	}
+	#tableDetail > thead > tr > th{
+		border:1px solid grey;
+	}
+
+/* KBI modern VFI theme; scoped to this view */
+body .content-wrapper{background:#f3f5fb!important}#kbi-modern{padding:16px 20px 30px;max-width:1650px;margin:auto;color:#2b3650;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+#kbi-modern .kbi-hero{background:linear-gradient(115deg,#302d55,#504995 65%,#6962b5);border-radius:16px;padding:22px 27px;margin:8px 0 18px;color:white;box-shadow:0 8px 24px #2c285525}
+#kbi-modern .kbi-hero small{font-size:11px;color:#e5e2ff;font-weight:800;letter-spacing:1px}#kbi-modern .kbi-hero h2{font-size:23px!important;color:white!important;font-weight:800!important;margin:6px 0!important}#kbi-modern .kbi-hero p{font-size:12px;margin:0;color:#e4e1fb}
+#kbi-modern .container-fluid{padding:0!important;min-height:0!important}#kbi-modern .row{margin-left:-6px!important;margin-right:-6px!important}#kbi-modern .row>[class*="col-"]{padding-left:6px!important;padding-right:6px!important}
+#kbi-modern .card,#kbi-modern .kbi-panel{background:#fff!important;border:1px solid #e3e7f1!important;border-radius:14px!important;box-shadow:0 4px 16px #26244b0d!important;margin-bottom:14px!important;overflow:visible!important}
+#kbi-modern .card-body,#kbi-modern .kbi-panel{padding:15px!important}#kbi-modern .kbi-panel-title{font-size:13px;font-weight:800;color:#403b7d;border-bottom:1px solid #e9ecf4;padding-bottom:10px;margin-bottom:12px}
+#kbi-modern .form-control,#kbi-modern input:not([type=radio]):not([type=checkbox]):not([type=hidden]),#kbi-modern select,#kbi-modern textarea{border:1px solid #dce2ef!important;border-radius:9px!important;background:#fafbff;color:#263650!important;min-height:38px;max-width:100%;font-size:14px!important}
+#kbi-modern input:focus,#kbi-modern .form-control:focus{border-color:#625bad!important;box-shadow:0 0 0 3px #625bad20!important}#kbi-modern input[readonly]{background:#f0eff9!important}
+#kbi-modern .btn,body>.modal .btn{border-radius:9px!important;font-weight:700!important;padding:9px 15px!important;font-size:13px!important;box-shadow:none!important}
+#kbi-modern .btn-primary,#kbi-modern .btn-success,body>.modal .btn-primary,body>.modal .btn-success{background:#625bad!important;border-color:#625bad!important;color:white!important}
+#kbi-modern .btn-danger,body>.modal .btn-danger{background:#df5966!important;border-color:#df5966!important;color:white!important}#kbi-modern .btn-warning{background:#f5c46a!important;color:#382c56!important;border-color:#f5c46a!important}
+#kbi-modern table.table:not(.kbi-numpad),body>.modal table.table{width:100%!important;border-collapse:collapse!important;border:1px solid #d4dbea!important;background:white!important;font-size:12px!important}
+#kbi-modern table.table:not(.kbi-numpad) th,body>.modal table.table th{background:#eae7f8!important;color:#403b7d!important;border:1px solid #d4dbea!important;padding:10px 8px!important;font-size:12px!important;font-weight:800!important;vertical-align:middle!important;text-align:center!important}
+#kbi-modern table.table:not(.kbi-numpad) td,body>.modal table.table td{border:1px solid #dce2ed!important;padding:8px!important;vertical-align:middle!important;font-size:12px!important}
+#kbi-modern table.table:not(.kbi-numpad) tbody tr:nth-child(even){background:#f8f9fd}#kbi-modern table.table:not(.kbi-numpad) tbody tr:hover{background:#f0eefb}
+#kbi-modern #ngList,#kbi-modern #ngList2,#kbi-modern #ngList3,#kbi-modern #ngList4{max-height:560px;overflow:auto;border-radius:10px;border:1px solid #e4e8f2}
+#kbi-modern td[id="plus"],#kbi-modern td[id="minus"]{cursor:pointer!important;font-weight:800!important;font-size:23px!important}#kbi-modern td[id="plus"]{background:#dcfce7!important;color:#15803d!important}#kbi-modern td[id="minus"]{background:#fee2e2!important;color:#dc2626!important}
+#kbi-modern .dataTables_wrapper,body>.modal .dataTables_wrapper{color:#485772!important;overflow:visible!important}#kbi-modern .dataTables_filter label,#kbi-modern .dataTables_info{color:#485772!important}#kbi-modern .dt-button,body>.modal .dt-button{border-radius:8px!important;background:white!important;border:1px solid #dce2ef!important;color:#403b7d!important;padding:7px 11px!important}
+#kbi-modern #container,#kbi-modern #container1,#kbi-modern #container2{background:white!important;border:1px solid #e4e8f2!important;border-radius:14px!important;padding:10px!important;box-shadow:0 5px 18px #29264d0e;max-height:none!important}
+#kbi-modern #loading{background:#29264666!important;opacity:1!important;z-index:30001}#kbi-modern #loading p{left:50%!important;top:50%!important;transform:translate(-50%,-50%);background:white;padding:20px;border-radius:12px;color:#403b7d!important}#kbi-modern #loading p span{font-size:18px!important;color:#403b7d!important}
+body>.modal-backdrop{z-index:1040!important}body>.modal{z-index:1060!important}body>.modal .modal-dialog{width:calc(100% - 24px)!important;max-width:1400px!important;margin:24px auto!important}body>.modal .modal-content{background:white!important;border:0!important;border-radius:15px!important;box-shadow:0 22px 60px #22204440!important;overflow:visible!important}body>.modal .modal-header{background:linear-gradient(110deg,#302d55,#625baa)!important;color:white!important;padding:15px 18px!important;border-radius:15px 15px 0 0!important;display:flex!important;align-items:center!important;justify-content:space-between!important}body>.modal .modal-title{color:white!important;font-size:17px!important;font-weight:800!important}body>.modal .modal-body{background:white!important;color:#344159!important;padding:17px!important;overflow-x:auto!important}body>.modal .modal-footer{background:#fafbff!important;border-top:1px solid #e7eaf3!important;padding:12px 18px!important;border-radius:0 0 15px 15px!important}body>.modal .kbi-x{background:#ffffff26;color:white;border:0;border-radius:8px;font-size:24px;cursor:pointer;padding:2px 10px}
+/* Numeric keypad: standalone table above backdrop; do not style as Bootstrap modal */
+table.kbi-numpad{position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;z-index:30102!important;width:310px!important;max-width:calc(100vw - 24px)!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:5px!important;padding:10px!important;background:#f7f8fc!important;border-radius:15px!important;box-shadow:0 18px 55px #211d4d55!important;margin:0!important}
+table.kbi-numpad td{padding:0!important;border:0!important;width:25%!important}table.kbi-numpad button{width:100%!important;min-width:0!important;height:50px!important;border-radius:9px!important;font-size:18px!important;font-weight:800!important;padding:4px!important}table.kbi-numpad input{width:100%!important;height:55px!important;font-size:25px!important;text-align:center!important}table.kbi-numpad .done{background:#15803d!important;color:white!important}table.kbi-numpad .cancel{background:#fee2e2!important;color:#dc2626!important}
+@media(max-width:767px){#kbi-modern{padding:9px}#kbi-modern .kbi-hero{padding:17px}#kbi-modern .kbi-hero h2{font-size:19px!important}}
+
+/* Final table header override: same contrast in all KBI reports and modals. */
+#kbi-modern table.table:not(.kbi-numpad) > thead,
+#kbi-modern table.table:not(.kbi-numpad) > thead > tr,
+body > .modal table.table:not(.kbi-numpad) > thead,
+body > .modal table.table:not(.kbi-numpad) > thead > tr {background-color:#e9e6f8!important;color:#302c68!important;}
+#kbi-modern table.table:not(.kbi-numpad) > thead > tr > th,
+#kbi-modern table.table:not(.kbi-numpad) > thead > tr > td,
+body > .modal table.table:not(.kbi-numpad) > thead > tr > th,
+body > .modal table.table:not(.kbi-numpad) > thead > tr > td,
+#modalDetail table#tableDetail > thead > tr > th,
+#modalDetail table#tableDetail > thead > tr > td {
+ background:#e9e6f8!important;background-color:#e9e6f8!important;color:#302c68!important;
+ border:1px solid #cbd2e5!important;font-size:12px!important;font-weight:800!important;
+ text-align:center!important;vertical-align:middle!important;padding:12px 9px!important;
+}
+#kbi-modern table.table:not(.kbi-numpad) > thead > tr > th *,
+body > .modal table.table:not(.kbi-numpad) > thead > tr > th * {color:#302c68!important;}
+#kbi-modern table.table:not(.kbi-numpad) > tbody > tr > td,
+body > .modal table.table:not(.kbi-numpad) > tbody > tr > td {border:1px solid #d7ddec!important;color:#344159!important;}
+/* DataTables sorting glyphs remain visible on light headers. */
+#kbi-modern table.dataTable thead .sorting:before,#kbi-modern table.dataTable thead .sorting:after,
+body > .modal table.dataTable thead .sorting:before,body > .modal table.dataTable thead .sorting:after{color:#625bad!important;opacity:.55!important;}
 </style>
 @stop
 @section('header')
 @endsection
 @section('content')
+<div id="kbi-modern"><div class="kbi-hero"><small>VFI / KBI QUALITY MANAGEMENT</small><h2>Ng Rate</h2><p>Quality inspection and operational details</p></div>
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <div class="container-fluid" style="padding-top: 10px;padding-left: 10px;padding-right: 10px">
 	<div id="loading" style="margin: 0px; padding: 0px; position: fixed; right: 0px; top: 0px; width: 100%; height: 100%; background-color: rgb(0,191,255); z-index: 30001; opacity: 0.8;">
@@ -146,23 +203,22 @@
 </div>
 
 <div class="modal fade" id="modalDetail">
-	<div class="modal-dialog modal-xl" style="width: 1140px">
+	<div class="modal-dialog modal-lg" style="width: 90%">
 		<div class="modal-content">
-			<div class="modal-header">
-				<h4 class="modal-title" id="modalDetailTitle"></h4>
+			<div class="modal-header"><h4 class="modal-title" id="modalDetailTitle">Detail Inspeksi</h4><button type="button" class="kbi-x" data-kbi-close="1" aria-label="Close">&times;</button></div>
 				<div class="modal-body table-responsive no-padding" style="min-height: 100px">
 					<center><h3 style="font-weight: bold;color:black ;font-size: 20px" id="judul_detail"></h3></center>
 					<div class="col-md-12" id="bodyDetail">
 			          <table class="table user-table no-wrap" style="font-size:15px" id="tableDetail">
 			          	<thead style="background-color: #3f50b5;color: white !important">
 			          		<tr>
-			          			<th style="background-color: #3f50b5;color: white !important">Serial Number</th>
-			          			<th style="background-color: #3f50b5;color: white !important">Material</th>
-			          			<th style="background-color: #3f50b5;color: white !important">Prod. Result</th>
-			          			<th style="background-color: #3f50b5;color: white !important">Qty OK</th>
-			          			<th style="background-color: #3f50b5;color: white !important">NG Name</th>
-			          			<th style="background-color: #3f50b5;color: white !important">Qty NG</th>
-			          			<th style="background-color: #3f50b5;color: white !important">Inspector</th>
+			          			<th >Serial Number</th>
+			          			<th >Material</th>
+			          			<th >Prod. Result</th>
+			          			<th >Qty OK</th>
+			          			<th >NG Name</th>
+			          			<th >Qty NG</th>
+			          			<th >Inspector</th>
 			          		</tr>
 			          	</thead>
 			          	<tbody id="bodyTableDetail">
@@ -176,17 +232,25 @@
 				</div>
 			</div>
 			<div class="modal-footer">
-	          <button type="button" class="btn btn-danger pull-right" data-dismiss="modal"><i class="fa fa-close"></i> Close</button>
+	          <button type="button" class="btn btn-danger pull-right" data-kbi-close="1"><i class="fa fa-close"></i> Close</button>
 	        </div>
 		</div>
 	</div>
 </div>
+
+</div>
 @endsection
 @section('scripts')
+<script>
+$(function(){ $('body').addClass('sidebar-collapse'); $('.modal').each(function(){if(this.parentElement!==document.body){$(this).appendTo(document.body);}}); $(document).off('click.kbiClose','[data-kbi-close]').on('click.kbiClose','[data-kbi-close]',function(e){e.preventDefault();var m=$(this).closest('.modal');if($.fn.modal){m.modal('hide');}else{m.hide().removeClass('show in');$('body').removeClass('modal-open');$('.modal-backdrop').remove();}}); });
+
+if(window.Highcharts){Highcharts.setOptions({colors:['#6257b5','#22a47a','#e85d75','#f2b84b','#518dcc'],chart:{backgroundColor:'#fff',style:{fontFamily:'Plus Jakarta Sans, Arial, sans-serif'}},title:{style:{color:'#302e60',fontSize:'17px',fontWeight:'700'}},subtitle:{style:{color:'#78839a'}},xAxis:{lineColor:'#e4e7f1',gridLineColor:'#eef0f7',labels:{style:{color:'#65718a',fontSize:'11px'}}},yAxis:{gridLineColor:'#eef0f7',labels:{style:{color:'#65718a'}},title:{style:{color:'#65718a'}}},legend:{itemStyle:{color:'#414b67',fontWeight:'600'}},tooltip:{backgroundColor:'#fff',borderColor:'#e2e6f1',style:{color:'#293650'}},plotOptions:{series:{borderWidth:0,dataLabels:{style:{color:'#3c4562',textOutline:'none',fontSize:'11px'}}},column:{borderRadius:5,groupPadding:.16,pointPadding:.09},bar:{borderRadius:5,groupPadding:.16,pointPadding:.09}},credits:{enabled:false}});}
+</script>
+
 <script src="<?php echo e(url("js/jquery.numpad.js")); ?>"></script>
 <script src="{{ url("js/jquery.gritter.min.js") }}"></script>
-<script src="https://code.highcharts.com/highcharts.js"></script>
-<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+<script src="{{ url('js/highcharts/highcharts.js') }}"></script>
+<script src="{{ url('js/highcharts/modules/accessibility.js') }}"></script>
 <script src="{{ url("js/jquery.dataTables.min.js") }}"></script>
 <script src="{{ url("js/dataTables.bootstrap4.min.js") }}"></script>
 <script src="{{ url("js/jquery.flot.min.js") }}"></script>
@@ -210,11 +274,11 @@
     var intervalTime;
     var intervalUpdate;
 
-    $.fn.numpad.defaults.gridTpl = '<table class="table modal-content" style="width: 30%;align-items:center"></table>';
+    $.fn.numpad.defaults.gridTpl = '<table class="kbi-numpad"></table>';
 	$.fn.numpad.defaults.backgroundTpl = '<div class="modal-backdrop in"></div>';
-	$.fn.numpad.defaults.displayTpl = '<input type="text" class="form-control" style="font-size:1.5vw; height: 50px;width:100%"/>';
-	$.fn.numpad.defaults.buttonNumberTpl =  '<button type="button" class="btn btn-primary" style="font-size:1.5vw; width:40px;background-color:#b5ffa8;color:black"></button>';
-	$.fn.numpad.defaults.buttonFunctionTpl = '<button type="button" class="btn" style="font-size:1.5vw; width: 100%;background-color:#ffb84d;color:black"></button>';
+    $.fn.numpad.defaults.displayTpl = '<input type="text" class="form-control" />';
+    $.fn.numpad.defaults.buttonNumberTpl = '<button type="button" class="btn btn-primary"></button>';
+    $.fn.numpad.defaults.buttonFunctionTpl = '<button type="button" class="btn btn-default"></button>';
 	$.fn.numpad.defaults.onKeypadCreate = function(){$(this).find('.done').addClass('btn-primary');};
 
 	jQuery(document).ready(function() {
@@ -272,7 +336,7 @@
 
 					$.each(result.outgoing, function(key,value){
 						categories.push(value.check_date);
-						checkes.push(parseInt(value.qty_check));
+						checkes.push((parseInt(value.qty_check,10)||0));
 						ng.push(parseInt(value.qty_ng));
 						persen.push(parseFloat(value.ng_ratio));
 					});
@@ -295,26 +359,26 @@
 					        labels: {
 					            format: '{value}',
 					            style: {
-					                color: '#fff'
+					                color: '#65718a'
 					            }
 					        },
 					        title: {
 					            text: 'Qty',
 					            style: {
-					                color: '#fff'
+					                color: '#65718a'
 					            }
 					        }
 					    }, { 
 					        title: {
 					            text: 'NG Rate',
 					            style: {
-					                color: '#fff'
+					                color: '#65718a'
 					            }
 					        },
 					        labels: {
 					            format: '{value}%',
 					            style: {
-					                color: '#fff'
+					                color: '#65718a'
 					            }
 					        },
 					        opposite: true
@@ -346,8 +410,8 @@
 									}
 								},
 								animation: false,
-								pointPadding: 0.93,
-								groupPadding: 0.93,
+								pointPadding: 0.09,
+								groupPadding: 0.16,
 								cursor: 'pointer',
 							},
 							spline:{
@@ -367,8 +431,8 @@
 									}
 								},
 								animation: false,
-								pointPadding: 0.93,
-								groupPadding: 0.93,
+								pointPadding: 0.09,
+								groupPadding: 0.16,
 								cursor: 'pointer',
 								borderColor: 'black',
 							},
@@ -416,8 +480,7 @@
 			if(xhr.status == 200){
 				if(result.status){
 					$('#judul_detail').html("Detail NG Rate Production Check on "+categories);
-					$('#tableDetail').DataTable().clear();
-                	$('#tableDetail').DataTable().destroy();
+					if ($.fn.DataTable && $.fn.DataTable.isDataTable('#tableDetail')) { $('#tableDetail').DataTable().clear().destroy(); }
 					$('#bodyTableDetail').html("");
 					$('#tableDetailTotal').html("");
 					var bodyDetail = "";
@@ -434,13 +497,13 @@
 						bodyDetail += '<td style="padding:2px">'+value.material_number+' - '+value.material_description+'</td>';
 						bodyDetail += '<td style="padding:2px">'+value.qty_check+'</td>';
 						bodyDetail += '<td style="padding:2px">'+value.total_ok+'</td>';
-						bodyDetail += '<td style="padding:2px">'+value.ng_name+'</td>';
-						bodyDetail += '<td style="padding:2px">'+value.ng_qty+'</td>';
+						bodyDetail += '<td style="padding:2px">'+(value.ng_name||'-')+'</td>';
+						bodyDetail += '<td style="padding:2px">'+(parseInt(value.ng_qty,10)||0)+'</td>';
 						bodyDetail += '<td style="padding:2px">'+value.inspector+'</td>';
 						bodyDetail += '</tr>';
 
-						total_ng = total_ng + parseInt(value.ng_qty);
-						total_check = total_check + parseInt(value.qty_check);
+						total_ng = total_ng + (parseInt(value.ng_qty,10)||0);
+						total_check = total_check + (parseInt(value.qty_check,10)||0);
 
 						serial_number.push(value.serial_number);
 						serial_total_check.push({serial_number:value.serial_number,qty_check:value.qty_check});
@@ -452,7 +515,7 @@
 					for(var i = 0; i < serial_number_new.length;i++){
 						for(var j = 0; j < serial_total_check.length;j++){
 							if (serial_number_new[i] == serial_total_check[j].serial_number) {
-								total_check = total_check + parseInt(serial_total_check[j].qty_check);
+								total_check = total_check + (parseInt(serial_total_check[j].qty_check,10)||0);
 								break;
 							}
 						}
@@ -469,7 +532,7 @@
 					bodyDetailTotal += '</tr>';
 					bodyDetailTotal += '<tr style="border-bottom:3px solid black;border-top:3px solid black;background-color:#cddc39;color:black;font-size:15px">';
 					bodyDetailTotal += '<td colspan="5" style="color:black;text-align:right;padding:5px">NG RATE</td>';
-					bodyDetailTotal += '<td colspan="2" style="color:black;border-left:3px solid black;text-align:left;padding:5px">'+((total_ng / total_check) * 100).toFixed(2)+' %</td>';
+					bodyDetailTotal += '<td colspan="2" style="color:black;border-left:3px solid black;text-align:left;padding:5px">'+(total_check > 0 ? ((total_ng / total_check) * 100).toFixed(2) : '0.00')+' %</td>';
 					bodyDetailTotal += '</tr>';
 
 					$('#bodyTableDetail').append(bodyDetail);
@@ -593,209 +656,7 @@
 		return year + "-" + month + "-" + day + " " + h + ":" + m + ":" + s;
 	}
 
-	Highcharts.createElement('link', {
-		href: '{{ url("fonts/UnicaOne.css")}}',
-		rel: 'stylesheet',
-		type: 'text/css'
-	}, null, document.getElementsByTagName('head')[0]);
-
-	Highcharts.theme = {
-		colors: ['#90ee7e', '#2b908f', '#eeaaee', '#ec407a', '#7798BF', '#f45b5b',
-		'#ff9800', '#55BF3B', '#DF5353', '#7798BF', '#aaeeee'],
-		chart: {
-			backgroundColor: {
-				linearGradient: { x1: 0, y1: 0, x2: 1, y2: 1 },
-				stops: [
-				[0, '#2a2a2b'],
-				[1, '#2a2a2b']
-				]
-			},
-			style: {
-				fontFamily: 'sans-serif'
-			},
-			plotBorderColor: '#606063'
-		},
-		title: {
-			style: {
-				color: '#E0E0E3',
-				textTransform: 'uppercase',
-				fontSize: '20px'
-			}
-		},
-		subtitle: {
-			style: {
-				color: '#E0E0E3',
-				textTransform: 'uppercase'
-			}
-		},
-		xAxis: {
-			gridLineColor: '#707073',
-			labels: {
-				style: {
-					color: '#E0E0E3'
-				}
-			},
-			lineColor: '#707073',
-			minorGridLineColor: '#505053',
-			tickColor: '#707073',
-			title: {
-				style: {
-					color: '#A0A0A3'
-
-				}
-			}
-		},
-		yAxis: {
-			gridLineColor: '#707073',
-			labels: {
-				style: {
-					color: '#E0E0E3'
-				}
-			},
-			lineColor: '#707073',
-			minorGridLineColor: '#505053',
-			tickColor: '#707073',
-			tickWidth: 1,
-			title: {
-				style: {
-					color: '#A0A0A3'
-				}
-			}
-		},
-		tooltip: {
-			backgroundColor: 'rgba(0, 0, 0, 0.85)',
-			style: {
-				color: '#F0F0F0'
-			}
-		},
-		plotOptions: {
-			series: {
-				dataLabels: {
-					color: 'white'
-				},
-				marker: {
-					lineColor: '#333'
-				}
-			},
-			boxplot: {
-				fillColor: '#505053'
-			},
-			candlestick: {
-				lineColor: 'white'
-			},
-			errorbar: {
-				color: 'white'
-			}
-		},
-		legend: {
-			itemStyle: {
-				color: '#E0E0E3'
-			},
-			itemHoverStyle: {
-				color: '#FFF'
-			},
-			itemHiddenStyle: {
-				color: '#606063'
-			}
-		},
-		credits: {
-			style: {
-				color: '#666'
-			}
-		},
-		labels: {
-			style: {
-				color: '#707073'
-			}
-		},
-
-		drilldown: {
-			activeAxisLabelStyle: {
-				color: '#F0F0F3'
-			},
-			activeDataLabelStyle: {
-				color: '#F0F0F3'
-			}
-		},
-
-		navigation: {
-			buttonOptions: {
-				symbolStroke: '#DDDDDD',
-				theme: {
-					fill: '#505053'
-				}
-			}
-		},
-
-		rangeSelector: {
-			buttonTheme: {
-				fill: '#505053',
-				stroke: '#000000',
-				style: {
-					color: '#CCC'
-				},
-				states: {
-					hover: {
-						fill: '#707073',
-						stroke: '#000000',
-						style: {
-							color: 'white'
-						}
-					},
-					select: {
-						fill: '#000003',
-						stroke: '#000000',
-						style: {
-							color: 'white'
-						}
-					}
-				}
-			},
-			inputBoxBorderColor: '#505053',
-			inputStyle: {
-				backgroundColor: '#333',
-				color: 'silver'
-			},
-			labelStyle: {
-				color: 'silver'
-			}
-		},
-
-		navigator: {
-			handles: {
-				backgroundColor: '#666',
-				borderColor: '#AAA'
-			},
-			outlineColor: '#CCC',
-			maskFill: 'rgba(255,255,255,0.1)',
-			series: {
-				color: '#7798BF',
-				lineColor: '#A6C7ED'
-			},
-			xAxis: {
-				gridLineColor: '#505053'
-			}
-		},
-
-		scrollbar: {
-			barBackgroundColor: '#808083',
-			barBorderColor: '#808083',
-			buttonArrowColor: '#CCC',
-			buttonBackgroundColor: '#606063',
-			buttonBorderColor: '#606063',
-			rifleColor: '#FFF',
-			trackBackgroundColor: '#404043',
-			trackBorderColor: '#404043'
-		},
-
-		legendBackgroundColor: 'rgba(0, 0, 0, 0.5)',
-		background2: '#505053',
-		dataLabelsColor: '#B0B0B3',
-		textColor: '#C0C0C0',
-		contrastTextColor: '#F0F0F3',
-		maskColor: 'rgba(255,255,255,0.3)'
-	};
-	Highcharts.setOptions(Highcharts.theme);
+	
 
 	function onlyUnique(value, index, self) {
 	  return self.indexOf(value) === index;

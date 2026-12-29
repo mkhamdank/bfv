@@ -376,24 +376,6 @@
 					        colorByPoint:false,
 					        color:'#ff3333',
 					    },
-					    // {
-					    //     name: 'Total OK',
-					    //     type: 'column',
-					    //     zIndex: 2,
-					    //     // yAxis: 2,
-					    //     data: series_ok,
-					    //     colorByPoint:false,
-					    //     color:'#8ae379',
-					    // },
-					    // {
-					    //     name: 'Total Check',
-					    //     type: 'column',
-					    //     zIndex: 2,
-					    //     // yAxis: 2,
-					    //     data: series_check,
-					    //     colorByPoint:false,
-					    //     color:'#4a92ff',
-					    // }
 					    ]
 					});
 
@@ -483,7 +465,6 @@
 							},
 							series: {
 								borderWidth: 0,
-								// cursor: 'pointer',
 				                point: {
 				                  events: {
 				                    click: function () {
@@ -502,7 +483,6 @@
 								animation: false,
 								pointPadding: 0.93,
 								groupPadding: 0.93,
-								// cursor: 'pointer',
 							}
 						},
 						series: [{
@@ -514,79 +494,6 @@
 						}]
 					});
 
-
-					// Highcharts.chart('container2', {
-					//     chart: {
-					//         zoomType: 'xy'
-					//     },
-					//     title: {
-					//         text: 'Top 5 Worst Material',
-					//         style:{
-					//         	fontWeight:'bold'
-					//         }
-					//     },
-					//     subtitle: {
-					//         text: result.firstMonthTitle+' - '+result.lastMonthTitle
-					//     },
-					//     xAxis: [{
-					//         categories: categories,
-					//         crosshair: true
-					//     }],
-					//     yAxis: [{ 
-					//         labels: {
-					//             format: '{value}%',
-					//             style: {
-					//                 color: '#fff'
-					//             }
-					//         },
-					//         title: {
-					//             text: 'NG Rate',
-					//             style: {
-					//                 color: '#fff'
-					//             }
-					//         }
-					//     },],
-					//     tooltip: {
-					//         shared: true,
-					//     },
-					//     legend: {
-					//         enabled:true
-					//     },
-					//     credits: {
-					// 	     enabled: false
-					// 	},
-					//     plotOptions: {
-					// 		series:{
-					// 			cursor: 'pointer',
-				 //                point: {
-				 //                  events: {
-				 //                    click: function () {
-				 //                    	showModalDetail(this.category);
-				 //                    }
-				 //                  }
-				 //                },
-					// 			dataLabels: {
-					// 				enabled: true,
-					// 				format: '{point.y} %',
-					// 				style:{
-					// 					fontSize: '13px'
-					// 				}
-					// 			},
-					// 			animation: false,
-					// 			pointPadding: 0.93,
-					// 			groupPadding: 0.93,
-					// 			cursor: 'pointer',
-					// 		}
-					// 	},
-					//     series: [
-					//     {
-					//         name: 'NG Rate',
-					//         type: 'column',
-					//         data: ng,
-					//         color: '#802626'
-
-					//     }]
-					// });
 				}
 			}
 		});
@@ -626,65 +533,7 @@
 						bodyDetail += '<td>'+value.inspector+'</td>';
 						bodyDetail += '</tr>';
 					});
-
-					// bodyDetail += '<tr style="border-bottom:3px solid black;border-top:3px solid black;background-color:#cddc39;color:black;font-size:15px">';
-					// bodyDetail += '<td colspan="7" style="color:black;text-align:right">TOTAL NG</td>';
-					// bodyDetail += '<td colspan="3" style="color:black;border-left:3px solid black;text-align:left">'+total_ng+'</td>';
-					// bodyDetail += '</tr>';
-
 					$('#bodyTableDetail').append(bodyDetail);
-					// var table = $('#tableDetail').DataTable({
-	    //                 // 'dom': 'Bfrtip',
-	    //                 'responsive':true,
-	    //                 'lengthMenu': [
-	    //                 [ 10, 25, 50, -1 ],
-	    //                 [ '10 rows', '25 rows', '50 rows', 'Show all' ]
-	    //                 ],
-	    //                 'buttons': {
-	    //                     buttons:[
-	    //                     {
-	    //                         extend: 'pageLength',
-	    //                         className: 'btn btn-default',
-	    //                     },
-	    //                     {
-	    //                         extend: 'copy',
-	    //                         className: 'btn btn-success',
-	    //                         text: '<i class="fa fa-copy"></i> Copy',
-	    //                             exportOptions: {
-	    //                                 columns: ':not(.notexport)'
-	    //                         }
-	    //                     },
-	    //                     {
-	    //                         extend: 'excel',
-	    //                         className: 'btn btn-info',
-	    //                         text: '<i class="fa fa-file-excel-o"></i> Excel',
-	    //                         exportOptions: {
-	    //                             columns: ':not(.notexport)'
-	    //                         }
-	    //                     },
-	    //                     {
-	    //                         extend: 'print',
-	    //                         className: 'btn btn-warning',
-	    //                         text: '<i class="fa fa-print"></i> Print',
-	    //                         exportOptions: {
-	    //                             columns: ':not(.notexport)'
-	    //                         }
-	    //                     }
-	    //                     ]
-	    //                 },
-	    //                 'paging': true,
-	    //                 'lengthChange': true,
-	    //                 'pageLength': 10,
-	    //                 'searching': true   ,
-	    //                 'ordering': true,
-	    //                 'order': [],
-	    //                 'info': true,
-	    //                 'autoWidth': true,
-	    //                 "sPaginationType": "full_numbers",
-	    //                 "bJQueryUI": true,
-	    //                 "bAutoWidth": false,
-	    //                 "processing": true
-	    //             });
 
 					var table = $('#tableDetail').DataTable({
 						'dom': '<"pull-left"B><"pull-right"f>rt<"row"<"col-sm-3"l><"col-sm-3"i><"col-sm-6"p>>',

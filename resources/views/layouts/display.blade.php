@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="{{ url("bower_components/select2/dist/css/select2.min.css")}}">
   <link rel="stylesheet" href="{{ asset("bower_components/Ionicons/css/ionicons.min.css")}}">
   @yield('stylesheets')
+  @include('components.global_loading_styles')
+  @include('components.global_loading')
   <style>
     aside{
       font-size: 12px;
@@ -102,7 +104,6 @@
                   <li class="nav-item dropdown">
 
                       <a class="nav-link dropdown-toggle waves-effect waves-dark" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                          {{Auth::user()->name}}
                       </a>
                       <ul class="dropdown-menu show" aria-labelledby="navbarDropdown"></ul>
 

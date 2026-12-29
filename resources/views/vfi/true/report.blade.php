@@ -3,218 +3,32 @@
 @section('title', 'VFI')
 
 @section('styles')
-<link href="<?php echo e(url("css/jquery.numpad.css")); ?>" rel="stylesheet">
-<link href="{{ url("css/jquery.gritter.css") }}" rel="stylesheet">
-<link rel="stylesheet" href="{{ url("css/buttons.dataTables.min.css")}}">
-    <style>
-        #vfi-container {
-            color: #333333;
-        }
-
-        .menu-btn {
-            width: 100%;
-            margin: 1% 0;
-        }
-
-        .menu-name {
-
-        }
-
-        .auth-name {
-            font-weight: 600;
-            color: #BA241C;
-        }
-
-        thead>tr>th{
-            text-align:center;
-            overflow:hidden;
-        }
-        tbody>tr>td{
-            text-align:center;
-        }
-        tfoot>tr>th{
-            text-align:center;
-        }
-        th:hover {
-            overflow: visible;
-        }
-        td:hover {
-            overflow: visible;
-        }
-        table.table-bordered{
-            border:1px solid black;
-        }
-        table.table-bordered > thead > tr > th{
-            border:1px solid black;
-            padding-top: 0;
-            padding-bottom: 0;
-            vertical-align: middle;
-        }
-        table.table-bordered > tbody > tr > td{
-            border:1px solid black;
-            padding: 0px;
-            vertical-align: middle;
-        }
-        table.table-bordered > tfoot > tr > th{
-            border:1px solid black;
-            padding:0;
-            vertical-align: middle;
-            background-color: rgb(126,86,134);
-            color: #FFD700;
-        }
-        thead {
-            background-color: rgb(126,86,134);
-        }
-        td{
-            overflow:hidden;
-            text-overflow: ellipsis;
-        }
-        #ngTemp {
-            height:200px;
-            overflow-y: scroll;
-        }
-
-        #ngList2 {
-            height:454px;
-            overflow-y: scroll;
-            /*padding-top: 5px;*/
-        }
-        #loading, #error { display: none; }
-        input::-webkit-outer-spin-button,
-        input::-webkit-inner-spin-button {
-            /* display: none; <- Crashes Chrome on hover */
-            -webkit-appearance: none;
-            margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
-        }
-
-        input[type=number] {
-            -moz-appearance:textfield; /* Firefox */
-        }
-        .page-wrapper{
-            padding-top: 0px;
-        }
-        .datepicker-days > table > thead,
-        .datepicker-days > table > thead >tr>th,
-        .datepicker-months > table > thead>tr>th,
-        .datepicker-years > table > thead>tr>th,
-        .datepicker-decades > table > thead>tr>th,
-        .datepicker-centuries > table > thead>tr>th{
-            background-color: white;
-            color: #696969 !important;
-        }
-
-        .select2-selection__choice{
-        	color: black !important;
-        }
-
-    </style>
+<link href="{{ url('css/jquery.gritter.css') }}" rel="stylesheet">
+<link href="{{ url('css/buttons.dataTables.min.css') }}" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{background:#f0f2f7!important}#vfi-container{font-family:'Plus Jakarta Sans',sans-serif;color:#28324b;padding:0 20px 25px}#vfi-container *{box-sizing:border-box}.vfi-hero{margin:20px 0;background:linear-gradient(120deg,#2d2b4e,#4a4690 65%,#605ca8);border-radius:18px;padding:25px 30px;color:white;box-shadow:0 8px 25px #39327520}.vfi-tag{display:inline-block;padding:5px 12px;border-radius:30px;border:1px solid #ffffff40;background:#ffffff1e;color:#e5e2ff;font-size:11px;font-weight:800;letter-spacing:1px}.vfi-hero h1{font-size:25px!important;font-weight:800;color:white!important;margin:10px 0 5px}.vfi-hero p{font-size:13px;color:#e0dcf5;margin:0}.vfi-card{background:white;border:1px solid #e9edf5;border-radius:16px;overflow:hidden;box-shadow:0 3px 15px #29334d0b;margin-bottom:18px}.vfi-head{display:flex;align-items:center;gap:9px;background:#fafbff;border-bottom:1px solid #edf0f7;padding:14px 19px;font-weight:800;font-size:14px}.vfi-dot{height:9px;width:9px;border-radius:50%;background:#605ca8}.vfi-body{padding:18px}.vfi-filters{display:grid;grid-template-columns:1fr 1fr minmax(230px,1.7fr) auto;gap:14px;align-items:end}.vfi-field label{font-size:11px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;display:block}.vfi-input{width:100%;height:43px;border:1.5px solid #e2e8f0;border-radius:10px;background:#fafbff;padding:8px 12px;color:#253047;font-size:13px}.vfi-input:focus{outline:none;border-color:#605ca8;box-shadow:0 0 0 3px #605ca81c}.vfi-search{border:0;background:#605ca8;color:white;border-radius:10px;padding:0 24px;height:43px;font-size:13px;font-weight:800;cursor:pointer}.vfi-search:hover{background:#4a4690}.vfi-search:disabled{opacity:.6}.select2-container{width:100%!important}.select2-container--default .select2-selection--multiple{min-height:43px!important;border:1.5px solid #e2e8f0!important;border-radius:10px!important;background:#fafbff!important;padding:3px 5px!important}.select2-container--default .select2-selection--multiple .select2-selection__choice{background:#ede9fe!important;color:#4a4690!important;border:1px solid #ddd6fe!important;border-radius:6px!important}.vfi-table-wrap{overflow-x:auto;width:100%}#tableKensa{width:100%!important;font-size:12px!important;border-collapse:collapse!important}#tableKensa thead th{background:#efedfa!important;color:#403b7d!important;border-bottom:2px solid #ddd7f2!important;padding:12px 10px!important;white-space:nowrap;text-align:left}#tableKensa tbody td{padding:10px!important;color:#334155;vertical-align:middle;border-bottom:1px solid #e9edf5;white-space:normal}#tableKensa tbody tr:hover{background:#f7f5ff!important}#tableKensa tbody tr.vfi-lot-out{background:#fff1f2!important}#tableKensa tbody tr.vfi-lot-out:hover{background:#ffe4e6!important}#tableKensa .vfi-checked{color:#15803d;font-weight:800}#tableKensa .vfi-recheck{background:#605ca8;color:white;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:800;display:inline-block;text-decoration:none}#tableKensa .vfi-recheck:hover{background:#4a4690}.vfi-table-wrap .dataTables_wrapper .dt-buttons{float:left;margin-bottom:12px}.vfi-table-wrap .dataTables_wrapper .dataTables_filter{float:right;margin-bottom:12px}.vfi-table-wrap .dataTables_wrapper .dataTables_filter input{border:1px solid #dce2ed;border-radius:8px;padding:7px 10px;background:#fafbff}.vfi-table-wrap .dt-buttons .btn{border-radius:8px!important;margin:2px!important;font-weight:700;font-size:12px;padding:7px 12px}.vfi-table-wrap .dataTables_info,.vfi-table-wrap .dataTables_length,.vfi-table-wrap .dataTables_paginate{font-size:12px;color:#64748b;padding-top:12px}.vfi-table-wrap .pagination .active a{background:#605ca8!important;border-color:#605ca8!important}.vfi-note{font-size:11px;color:#94a3b8;margin-left:auto}#loading{display:none;position:fixed;inset:0;z-index:30001;background:#1e1f3a66;backdrop-filter:blur(3px);align-items:center;justify-content:center}#loading.vfi-active{display:flex}.vfi-loader{background:white;border-radius:16px;padding:25px 38px;box-shadow:0 15px 40px #0002;text-align:center;color:#4a4690;font-weight:800}.vfi-spinner{width:35px;height:35px;border-radius:50%;border:3px solid #e2def7;border-top-color:#605ca8;margin:0 auto 12px;animation:vfi-spin .8s linear infinite}@keyframes vfi-spin{to{transform:rotate(360deg)}}@media(max-width:900px){.vfi-filters{grid-template-columns:1fr 1fr}.vfi-search{width:100%}}@media(max-width:560px){#vfi-container{padding:0 10px 20px}.vfi-hero{padding:20px}.vfi-hero h1{font-size:21px!important}.vfi-filters{grid-template-columns:1fr}.vfi-body{padding:12px}.vfi-table-wrap .dataTables_wrapper .dt-buttons,.vfi-table-wrap .dataTables_wrapper .dataTables_filter{float:none;text-align:left}}
+</style>
 @stop
 
 @section('content')
-    <section id="vfi-container">
-        <div id="loading" style="margin: 0px; padding: 0px; position: fixed; right: 0px; top: 0px; width: 100%; height: 100%; background-color: rgb(0,191,255); z-index: 30001; opacity: 0.8;">
-            <p style="position: absolute; color: White; top: 45%; left: 35%;">
-                <span style="font-size: 40px">Please Wait...<i class="fa-solid fa-spinner fa-spin"></i></span>
-            </p>
-        </div>
-        <input type="hidden" id="start_time" value="">
-        <input type="hidden" id="incoming_check_code" value="">
-        <div class="row" style="margin: 1%">
-            <div class="card">
-                <div class="card-header mt-2">
-                    <span>Report Production Check {{Auth::user()->name}}</span>
-                </div>
-                <div class="row mt-2 mb-2">
-                	<div class="col-sm-12 col-xs-12" style="text-align: center;">
-		                <div class="card">
-		                    <div class="card-body" style="padding: 0px">
-		                       <h4 style="padding: 0px">Filter</h4>
-		                            <div class="col-md-4" style="padding-left: 5px;text-align: left;display: inline-block;">
-		                                <label>Date From</label>
-		                                <div class="input-group date">
-		                                    <div class="input-group-addon bg-green" style="border: none; background-color: #469937; color: white;">
-		                                        <i class="fa fa-calendar" style="padding: 10px"></i>
-		                                    </div>
-		                                    <input type="date" class="form-control" id="date_from" name="date_from" placeholder="Select Date From">
-		                                </div>
-		                            </div>
-		                            <div class="col-md-4" style="padding-left: 5px;text-align: left;display: inline-block;">
-		                                <label>Date To</label>
-		                                <div class="input-group date">
-		                                    <div class="input-group-addon bg-green" style="border: none; background-color: #469937; color: white;">
-		                                        <i class="fa fa-calendar" style="padding: 10px"></i>
-		                                    </div>
-		                                    <input type="date" class="form-control" id="date_to" name="date_to" placeholder="Select Date To">
-		                                </div>
-		                            </div>
-		                            <div class="col-md-8" style="padding-left: 5px;text-align: left;display: inline-block;padding-top: 10px">
-		                                <label>Material</label>
-		                                <div class="form-group">
-		                                    <select class="form-control select2" multiple="multiple" id='materialSelect' onchange="changeMaterial()" data-placeholder="Select Material" style="width: 100%;color: black !important">
-		                                        @foreach($materials as $material)
-		                                        <option value="{{$material->material_number}}">{{$material->material_number}} - {{$material->material_description}}</option>
-		                                        @endforeach
-		                                    </select>
-		                                    <input type="text" name="material" id="material" style="color: black !important" hidden>
-		                                </div>
-		                            </div>
-		                            <div class="col-md-12">
-		                                <div class="form-group">
-		                                    <button class="btn btn-primary col-sm-14" onclick="fetchData()">Search</button>
-		                                    <!-- <button class="btn btn-success"><i class="fa fa-download"></i> Export Excel Without Merge</button> -->
-		                                    <!-- <input class="btn btn-success" type="submit" name="publish" value="Export Excel Without Merge">
-		                                    <input class="btn btn-warning" type="submit" name="save" value="Export Excel With Merge"> -->
-		                                </div>
-		                            </div>
-		                    </div>
-		                </div>
-		            </div>
-		            <div class="col-sm-12 col-xs-12" style="text-align: center;">
-		                <div class="card">
-		                    <div class="card-body" style="padding: 0px">
-		                        <div class="col-md-12" style="padding: 10px;overflow-x: scroll;">
-		                            <table class="table user-table no-wrap" id="tableKensa">
-		                                <thead>
-		                                    <tr>
-		                                        <th style="background-color: #3f50b5;color: white !important;">SN</th>
-		                                        <th style="background-color: #3f50b5;color: white !important;">Date</th>
-		                                        <th style="background-color: #3f50b5;color: white !important;">Material</th>
-		                                        <th style="background-color: #3f50b5;color: white !important;">Inspector</th>
-		                                        <th style="background-color: #3f50b5;color: white !important;">Qty Check</th>
-		                                        <th style="background-color: #3f50b5;color: white !important;">Total OK</th>
-		                                        <th style="background-color: #3f50b5;color: white !important;">Total NG</th>
-		                                        <th style="background-color: #3f50b5;color: white !important;">NG Ratio (%)</th>
-		                                        <th style="background-color: #3f50b5;color: white !important;">NG Name</th>
-		                                        <th style="background-color: #3f50b5;color: white !important;">NG Qty</th>
-		                                        <th style="background-color: #3f50b5;color: white !important;">Lot Status</th>
-		                                        <th style="background-color: #3f50b5;color: white !important;">Recheck Status</th>
-		                                    </tr>
-		                                </thead>
-		                                <tbody id="bodyTableKensa">
-		                                    
-		                                </tbody>
-		                            </table>
-		                        </div>
-		                    </div>
-		                </div>
-		            </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="vfi-container">
+<div id="loading"><div class="vfi-loader"><div class="vfi-spinner"></div>Memuat report...</div></div>
+<div class="vfi-hero"><span class="vfi-tag">VFI · QUALITY REPORT</span><h1>Report Production Check</h1><p>{{ Auth::user()->name }} · Riwayat inspeksi dan status recheck</p></div>
+<div class="vfi-card"><div class="vfi-head"><span class="vfi-dot"></span> Filter Report</div><div class="vfi-body"><div class="vfi-filters">
+<div class="vfi-field"><label for="date_from">Date From</label><input type="date" class="vfi-input" id="date_from" name="date_from"></div>
+<div class="vfi-field"><label for="date_to">Date To</label><input type="date" class="vfi-input" id="date_to" name="date_to"></div>
+<div class="vfi-field"><label for="materialSelect">Material</label><select class="form-control select2" multiple="multiple" id="materialSelect" onchange="changeMaterial()" data-placeholder="Semua Material">@foreach($materials as $material)<option value="{{ $material->material_number }}">{{ $material->material_number }} - {{ $material->material_description }}</option>@endforeach</select><input type="hidden" id="material"></div>
+<button type="button" class="vfi-search" id="btnSearch" onclick="fetchData()"><i class="fa fa-search"></i> Search</button>
+</div></div></div>
+<div class="vfi-card"><div class="vfi-head"><span class="vfi-dot"></span> Data Production Check <span class="vfi-note">LOT OUT ditandai merah</span></div><div class="vfi-body"><div class="vfi-table-wrap"><table class="table table-striped table-hover" id="tableKensa"><thead><tr><th>SN</th><th>Date</th><th>Material</th><th>Inspector</th><th>Qty Check</th><th>Total OK</th><th>Total NG</th><th>NG Ratio (%)</th><th>NG Name</th><th>NG Qty</th><th>Lot Status</th><th>Recheck Status</th></tr></thead><tbody id="bodyTableKensa"></tbody></table></div></div></div>
+</section>
 @endsection
 
 @section('scripts')
-<script src="<?php echo e(url("js/jquery.numpad.js")); ?>"></script>
 <script src="{{ url("js/jquery.gritter.min.js") }}"></script>
-<script src="https://code.highcharts.com/highcharts.js"></script>
-<script src="https://code.highcharts.com/modules/pareto.js"></script>
-<script src="https://code.highcharts.com/modules/exporting.js"></script>
-<script src="https://code.highcharts.com/modules/export-data.js"></script>
-<script src="https://code.highcharts.com/modules/accessibility.js"></script>
 <script src="{{ url("js/jquery.dataTables.min.js") }}"></script>
 <script src="{{ url("js/dataTables.bootstrap4.min.js") }}"></script>
-<script src="{{ url("js/jquery.flot.min.js") }}"></script>
 <script src="{{ url("js/dataTables.buttons.min.js")}}"></script>
 <script src="{{ url("js/buttons.flash.min.js")}}"></script>
 <script src="{{ url("js/jszip.min.js")}}"></script>
@@ -227,54 +41,14 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-        // $.fn.numpad.defaults.gridTpl = '<table class="table modal-content" style="align-items:left"></table>';
-        // $.fn.numpad.defaults.backgroundTpl = '<div class="modal-backdrop in" style="opacity:.5"></div>';
-        // $.fn.numpad.defaults.displayTpl = '<input type="text" class="form-control" style="font-size:1.5vw; height: 50px;width:100%"/>';
-        // $.fn.numpad.defaults.buttonNumberTpl =  '<button type="button" class="btn btn-primary" style="font-size:1.5vw; width:40px;background-color:#b5ffa8;color:black"></button>';
-        // $.fn.numpad.defaults.buttonFunctionTpl = '<button type="button" class="btn" style="font-size:1.5vw; width: 100%;background-color:#ffb84d;color:black"></button>';
-        // $.fn.numpad.defaults.onKeypadCreate = function(){$(this).find('.done').addClass('btn-primary');};
-
-        $.fn.numpad.defaults.gridTpl = '<table class="table modal-content" style="width: 25%;background-color:white;"></table>';
-        $.fn.numpad.defaults.backgroundTpl = '<div class="modal-backdrop in" style="opacity:.4"></div>';
-        $.fn.numpad.defaults.displayTpl = '<input type="text" class="form-control" style="font-size:2vw; height: 50px;"/>';
-        $.fn.numpad.defaults.buttonNumberTpl =  '<button type="button" class="btn btn-info" style="font-size:2vw; width:50px;"></button>';
-        $.fn.numpad.defaults.buttonFunctionTpl = '<button type="button" class="btn btn-success" style="font-size:2vw; width: 100%;color:white;background-color:green;border-color:green"></button>';
-        $.fn.numpad.defaults.onKeypadCreate = function(){
-            $(this).find('.done').css('background-color','white');
-            $(this).find('.done').css('color','rgb(72,156,78)');
-            $(this).find('.done').css('border-color','rgb(72,156,78)');
-
-            $(this).find('.sep').css('background-color','white');
-            $(this).find('.sep').css('color','black');
-            $(this).find('.sep').css('border-color','#0dcaf0');
-            $(this).find('.sep').css('width','50px');
-
-            $(this).find('.cancel').css('background-color','white');
-            $(this).find('.cancel').css('color','rgb(219,103,115)');
-            $(this).find('.cancel').css('border-color','rgb(219,103,115)');
-
-            $(this).find('.clear').css('background-color','white');
-            $(this).find('.clear').css('color','black');
-            $(this).find('.clear').css('border-color','black');
-
-            $(this).find('.del').css('background-color','white');
-            $(this).find('.del').css('color','black');
-            $(this).find('.del').css('border-color','black');
-        };
-
-        var hour;
+          var hour;
         var minute;
         var second;
         var intervalTime;
         var intervalUpdate;
         $(document).ready(function() {
-            $('body').toggleClass("sidebar-collapse");
+            $('body').addClass('sidebar-collapse');
             $('#side_vfi').addClass('menu-open');
-
-            $('.numpad').numpad({
-                hidePlusMinusButton : true,
-                decimalSeparator : '.'
-            });
 
             $('.select2').select2({
             	allowClear:true
@@ -287,7 +61,8 @@
 	    }
 
 	    function fetchData() {
-        $('#loading').show();
+          $('#btnSearch').prop('disabled',true);
+        $('#loading').addClass('vfi-active');
         var data = {
             material:$('#material').val(),
             date_from:$('#date_from').val(),
@@ -302,9 +77,9 @@
                 for (var i = 0; i < result.outgoing.length; i++) {
                     var background = '';
                     if (result.outgoing[i].lot_status == 'LOT OUT') {
-                        background = 'background-color:#ffc4c7';
+                        background = '';
                     }
-                    bodyTable += '<tr style="'+background+'">';
+                    bodyTable += '<tr class="'+(result.outgoing[i].lot_status == 'LOT OUT' ? 'vfi-lot-out' : '')+'">';
                     bodyTable += '<td>'+result.outgoing[i].serial_number+'</td>';
                     bodyTable += '<td>'+getFormattedDateTime(new Date(result.outgoing[i].created))+'</td>';
                     bodyTable += '<td>'+result.outgoing[i].material_number+'<br>'+result.outgoing[i].material_description+'</td>';
@@ -317,10 +92,10 @@
                     bodyTable += '<td style="text-align:right">'+result.outgoing[i].ng_qty+'</td>';
                     bodyTable += '<td>'+result.outgoing[i].lot_status+'</td>';
                     if (result.outgoing[i].lot_status == 'LOT OUT' && result.outgoing[i].recheck_status == 'Checked') {
-                        bodyTable += '<td style="background-color:#dcffc4">'+(result.outgoing[i].recheck_status || '')+'</td>';
+                        bodyTable += '<td class="vfi-checked">'+(result.outgoing[i].recheck_status || '')+'</td>';
                     }else if(result.outgoing[i].lot_status == 'LOT OUT' && result.outgoing[i].recheck_status == null){
                         var url = '{{url("index/outgoing/true/input/lot_out/")}}'+'/'+result.outgoing[i].serial_number+'/'+result.outgoing[i].check_date;
-                        bodyTable += '<td><a class="btn btn-primary btn-sm" href="'+url+'">Recheck</a></td>';
+                        bodyTable += '<td><a class="vfi-recheck" href="'+url+'">Recheck</a></td>';
                     }else{
                         bodyTable += '<td>'+(result.outgoing[i].recheck_status || '')+'</td>';
                     }
@@ -329,7 +104,7 @@
                 $('#bodyTableKensa').append(bodyTable);
 
                 var table = $('#tableKensa').DataTable({
-                    'dom': 'Bfrtip',
+                    'dom': '<"pull-left"B><"pull-right"f>rt<"row"<"col-sm-3"l><"col-sm-3"i><"col-sm-6"p>>',
                     'responsive':true,
                     'lengthMenu': [
                     [ 10, 25, 50, -1 ],
@@ -380,12 +155,12 @@
                     "bAutoWidth": false,
                     "processing": true
                 });
-                $('#loading').hide();
+                $('#loading').removeClass('vfi-active');
             }else{
-                $('#loading').hide();
+                $('#loading').removeClass('vfi-active');
                 openErrorGritter('Error!',result.message);
             }
-        });
+        }).fail(function(){ openErrorGritter('Error!', 'Gagal memuat report.'); }).always(function(){ $('#loading').removeClass('vfi-active'); $('#btnSearch').prop('disabled',false); });
     }
 
         var audio_error = new Audio('{{ url("sounds/error.mp3") }}');
