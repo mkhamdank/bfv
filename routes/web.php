@@ -229,6 +229,12 @@ Route::group(['middleware' => ['auth'], 'namespace' => 'App\Http\Controllers'], 
     Route::get('index/incoming/{vendor}/report', 'OutgoingController@indexReportIncoming');
     Route::get('fetch/incoming/{vendor}/report', 'OutgoingController@fetchReportIncoming');
 
+    Route::get('index/case_ng/kbi', 'OutgoingController@indexCaseNgKbi');
+    Route::get('fetch/case_ng/kbi', 'OutgoingController@fetchCaseNgKbi');
+
+    Route::get('index/return/kbi', 'OutgoingController@indexReturnKbi');
+    Route::get('fetch/return/kbi', 'OutgoingController@fetchReturnKbi');
+
     //ARISA
     Route::get('index/outgoing/arisa/input', 'OutgoingController@indexInputArisa');
     Route::get('fetch/outgoing/arisa/point_check', 'OutgoingController@fetchPointCheck');
@@ -261,6 +267,26 @@ Route::group(['middleware' => ['auth'], 'namespace' => 'App\Http\Controllers'], 
     Route::get('scan/kensa/kbi', 'OutgoingController@scanKensaKbi');
     Route::get('fetch/kensa/serial_number/{vendor}', 'OutgoingController@kensaSerialNumber');
     Route::post('index/kensa/kbi/confirm', 'OutgoingController@confirmKensaKbi');
+
+    Route::get('index/production_check/kbi_1', 'OutgoingController@indexProductionCheckKbi1');
+    Route::post('input/production_check/kbi_1', 'OutgoingController@inputProductionCheckKbi1');
+    Route::get('scan/production_check/kbi_1', 'OutgoingController@scanProductionCheckKbi1');
+
+    Route::get('fetch/production_check/kbi_active', 'OutgoingController@fetchProductionCheckKbiActive');
+
+    Route::get('index/production_check/kbi_2', 'OutgoingController@indexProductionCheckKbi2');
+    Route::post('input/production_check/kbi_2', 'OutgoingController@inputProductionCheckKbi2');
+
+    Route::get('index/production_check/kbi_3', 'OutgoingController@indexProductionCheckKbi3');
+    Route::post('input/production_check/kbi_3', 'OutgoingController@inputProductionCheckKbi3');
+
+    Route::get('index/production_check/kbi_4', 'OutgoingController@indexProductionCheckKbi4');
+    Route::post('input/production_check/kbi_4', 'OutgoingController@inputProductionCheckKbi4');
+
+    Route::get('index/production_check/kbi_report', 'OutgoingController@indexProductionCheckKbiReport');
+    Route::get('fetch/production_check/kbi/report', 'OutgoingController@fetchProductionCheckKbiReport');
+
+    Route::get('index/working_report/kbi', 'OutgoingController@indexWorkingReportKbi');
 
     Route::get('index/kensa/kbi/report', 'OutgoingController@indexReportKensaKbi');
     Route::get('fetch/kensa/kbi/report', 'OutgoingController@fetchReportKensaKbi');
